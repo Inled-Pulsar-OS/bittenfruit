@@ -8,15 +8,15 @@ const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
 
 const navLinks = [
-  { label: t.nav.overview, href: '#hero-trigger' },
-  { label: t.nav.features, href: '#interactive-story-section' },
-  { label: t.nav.editions, href: '#editions-section' },
-  { label: t.nav.faq, href: '#faq-section' },
-  { label: t.nav.appStore, href: 'https://store-os.inled.es/', external: true },
-  { label: t.nav.help, href: 'https://help.inled.es/docs/pulsar-os/', external: true },
-  { label: t.nav.bug, href: 'https://bugme-os.inled.es/', external: true },
-  { label: t.nav.rss, href: 'https://feed-os.inled.es/', external: true },
-  { label: t.nav.resources, href: 'https://os.inled.es/resources/', external: true },
+  { label: t.nav.overview, href: '#hero-trigger', ev: 'page_open' },
+  { label: t.nav.features, href: '#interactive-story-section', ev: 'page_open' },
+  { label: t.nav.editions, href: '#editions-section', ev: 'page_open' },
+  { label: t.nav.faq, href: '#faq-section', ev: 'page_open' },
+  { label: t.nav.appStore, href: 'https://store-os.inled.es/', external: true, ev: 'store_open' },
+  { label: t.nav.help, href: 'https://help.inled.es/docs/pulsar-os/', external: true, ev: 'docs_open' },
+  { label: t.nav.bug, href: 'https://bugme-os.inled.es/', external: true, ev: 'bug_open' },
+  { label: t.nav.rss, href: 'https://feed-os.inled.es/', external: true, ev: 'rss_open' },
+  { label: t.nav.resources, href: 'https://os.inled.es/resources/', external: true, ev: 'page_open' },
 ];
 ---
 
@@ -40,6 +40,8 @@ const navLinks = [
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noopener noreferrer" : undefined}
+            data-ev={link.ev}
+            data-ev-m={link.label}
             class="text-on-surface-muted hover:text-on-surface-default text-[12px] font-medium transition-colors"
           >
             {link.label}
@@ -54,6 +56,7 @@ const navLinks = [
         href={SITE_CONFIG.downloadsUrl}
         target="_blank"
         rel="noopener"
+        data-ev="download"
         class="bg-primary hover:bg-primary-hover text-on-surface-inverse font-medium px-3.5 py-1 rounded-full transition-colors text-[12px] shadow-none flex items-center gap-1 shrink-0"
       >
         <span>{t.nav.download}</span>

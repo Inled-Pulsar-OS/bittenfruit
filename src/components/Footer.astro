@@ -109,6 +109,14 @@ const footnotesParagraphs = t.footer.footnotes;
     <!-- Section 4: Shop / Ways to Get Action Bar -->
     <div class="py-3 border-b border-neutral-100 text-[12px] text-on-surface-muted" set:html={fill(t.footer.moreWaysHtml, { downloads: SITE_CONFIG.downloadsUrl, github: SITE_CONFIG.githubUrl })} />
 
+    <!-- Social links / Enlaces sociales -->
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-on-surface-muted">
+      <a href="https://link.inled.es/reddit" target="_blank" rel="noopener noreferrer" data-ev="reddit_open" class="hover:text-on-surface-default hover:underline">Reddit</a>
+      <a href="https://link.inled.es/yt" target="_blank" rel="noopener noreferrer" data-ev="youtube_open" class="hover:text-on-surface-default hover:underline">YouTube</a>
+      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener noreferrer" data-ev="telegram_join" class="hover:text-on-surface-default hover:underline">Telegram</a>
+      <a href="https://link.inled.es/discord" target="_blank" rel="noopener noreferrer" data-ev="discord_join" class="hover:text-on-surface-default hover:underline">Discord</a>
+    </div>
+
     <!-- Section 5: Copyright & Legal Bar -->
     <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-on-surface-muted">
       <div set:html={t.footer.creditsHtml} />
@@ -116,11 +124,11 @@ const footnotesParagraphs = t.footer.footnotes;
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener" data-ev="github_open" class="hover:text-on-surface-default hover:underline">{t.footer.legal.github}</a>
         <span>|</span>
-        <a href={SITE_CONFIG.releasesUrl} target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.releases}</a>
+        <a href={SITE_CONFIG.releasesUrl} target="_blank" rel="noopener" data-ev="download" class="hover:text-on-surface-default hover:underline">{t.footer.legal.releases}</a>
         <span>|</span>
-        <a href={SITE_CONFIG.bugReportUrl} target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.bug}</a>
+        <a href={SITE_CONFIG.bugReportUrl} target="_blank" rel="noopener" data-ev="bug_open" class="hover:text-on-surface-default hover:underline">{t.footer.legal.bug}</a>
         <span>|</span>
-        <a href={SITE_CONFIG.feedUrl} target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.rss}</a>
+        <a href={SITE_CONFIG.feedUrl} target="_blank" rel="noopener" data-ev="rss_open" class="hover:text-on-surface-default hover:underline">{t.footer.legal.rss}</a>
         <span>|</span>
          <a href="https://license.inled.es" target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.license}</a>
         <span>|</span>
