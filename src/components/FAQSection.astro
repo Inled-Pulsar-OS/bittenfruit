@@ -28,6 +28,8 @@ const t = getContent(locale);
         <details 
           name="faq-accordion"
           data-faq-item
+          data-ev="faq_open"
+          data-ev-m={item.question}
           class="group py-6 sm:py-8 cursor-pointer select-none transition-colors" 
           open={index === 0}
         >

@@ -64,6 +64,7 @@ const footnotesParagraphs = t.footer.footnotes;
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
+                    data-ev={link.href.includes('github.com') ? 'github_open' : link.href.includes('discord') ? 'discord_join' : undefined}
                     class="hover:text-on-surface-default hover:underline transition-colors block text-[12px]"
                   >
                     {link.label}
@@ -113,7 +114,7 @@ const footnotesParagraphs = t.footer.footnotes;
       <div set:html={t.footer.creditsHtml} />
 
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.github}</a>
+        <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener" data-ev="github_open" class="hover:text-on-surface-default hover:underline">{t.footer.legal.github}</a>
         <span>|</span>
         <a href={SITE_CONFIG.releasesUrl} target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">{t.footer.legal.releases}</a>
         <span>|</span>
