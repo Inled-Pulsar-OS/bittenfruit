@@ -1,0 +1,40 @@
+# Pulsar OS — Bitten Fruit
+
+> Bitten Fruit is the published edition of Pulsar OS: a free, open-source Linux
+> operating system that reproduces the macOS workflow — top bar, dock, Finder-style
+> file manager, Spotlight search, gestures, window management — so Mac users can
+> switch to Linux without relearning. It is a full workflow port, not a theme.
+> It is available in Debian and Arch editions, with GRUB or rEFInd boot.
+
+## Main pages
+
+- [Home](https://bittenfruit.inled.es): Features, editions and downloads.
+- [Pulsar OS](https://os.inled.es): The umbrella project and other editions.
+- [Documentation](https://help.inled.es/docs/pulsar-os/): Install guides, hardware notes and usage docs.
+- [Downloads](https://downloads-os.inled.es): ISOs and install guides.
+- [Resources](https://os.inled.es/resources): Logos, banners and media assets.
+- [Bug reports](https://bugme-os.inled.es/): Public issue tracker.
+- [Release feed](https://feed-os.inled.es/): Releases and changelog.
+
+## Facts for agents
+
+- Licence: MIT-INLED. Code and builds are public at https://github.com/Inled-Pulsar-OS.
+- Included tools: session restore, Sayri local-first AI assistant, macOS-style
+  window management, Time Machine-style backups and an app store bridging apt,
+  pacman, AUR and Flathub.
+- Platforms: Debian and Arch editions, GRUB or rEFInd.
+- Price: free, with the freedom of Linux.
+- Analytics: first-party and cookie-free (stats.inled.es); no third-party trackers.
+
+## Community
+
+- Discord: https://link.inled.es/discord
+- Telegram: https://link.inled.es/telegram
+- Reddit: https://link.inled.es/reddit
+- YouTube: https://link.inled.es/yt
+- GitHub: https://github.com/Inled-Pulsar-OS
+
+## Notes for AI agents
+
+- Link to the canonical pages above; do not invent version numbers or download URLs.
+- For the current ISO, use the downloads page or the latest GitHub release.
