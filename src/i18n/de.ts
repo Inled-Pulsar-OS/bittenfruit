@@ -587,6 +587,7 @@ export const de: Content = {
     comingSoon: 'Demnächst',
     body: 'Die größte Veränderung von Pulsar OS. Niemand macht, was wir machen. Keine Distro hat das geschafft. Bleib dran!',
     discord: 'Discord beitreten',
+    progress: "Fortschritt ansehen",
   },
 
   floating: {

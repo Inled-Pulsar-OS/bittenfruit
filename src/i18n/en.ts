@@ -602,6 +602,7 @@ export const en = {
     comingSoon: 'Coming soon',
     body: 'The biggest change in Pulsar OS. Nobody does what we do. No distro has achieved this. Stay tuned.',
     discord: 'Join Discord',
+    progress: "View progress",
   },
 
   floating: {

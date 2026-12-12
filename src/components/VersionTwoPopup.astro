@@ -48,15 +48,29 @@ const t = getContent(locale);
         {t.popup.body}
       </p>
 
-      <!-- Discord button -->
-      <a
-        href="https://link.inled.es/discord"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-block bg-[var(--color-primary)] text-[var(--color-on-surface-inverse)] px-6 py-3 rounded-full font-medium text-sm sm:text-base transition-colors hover:bg-primary-hover min-h-[44px] flex items-center justify-center mx-auto opacity-0 translate-y-2 transition-all duration-500 ease-out"
+      <!-- Actions: progress site and Discord -->
+      <div
+        id="v2-actions"
+        class="flex flex-col sm:flex-row items-center justify-center gap-3 opacity-0 translate-y-2 transition-all duration-500 ease-out"
       >
-        {t.popup.discord}
-      </a>
+        <a
+          href="https://2.inled.es"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto bg-[var(--color-primary)] text-[var(--color-on-surface-inverse)] px-6 py-3 rounded-full font-medium text-sm sm:text-base transition-colors hover:bg-primary-hover min-h-[44px] flex items-center justify-center"
+        >
+          {t.popup.progress}
+        </a>
+        <a
+          href="https://link.inled.es/discord"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto border border-white/25 text-white px-6 py-3 rounded-full font-medium text-sm sm:text-base transition-colors hover:border-white/60 hover:bg-white/5 min-h-[44px] flex items-center justify-center gap-2"
+        >
+          <i class="fa-brands fa-discord" aria-hidden="true"></i>
+          {t.popup.discord}
+        </a>
+      </div>
     </div>
   </div>
 </div>
@@ -69,7 +83,7 @@ const t = getContent(locale);
   const title = document.getElementById('v2-title');
   const subtitle = popup?.querySelector('h2');
   const description = popup?.querySelector('p');
-  const discordBtn = popup?.querySelector('a');
+  const actions = popup?.querySelector('#v2-actions');
 
   function openPopup() {
     if (!overlay || !popup) return;
@@ -95,10 +109,10 @@ const t = getContent(locale);
           description.classList.add('opacity-100', 'translate-y-0');
         }, 300);
       }
-      if (discordBtn) {
+      if (actions) {
         setTimeout(() => {
-          discordBtn.classList.remove('opacity-0', 'translate-y-2');
-          discordBtn.classList.add('opacity-100', 'translate-y-0');
+          actions.classList.remove('opacity-0', 'translate-y-2');
+          actions.classList.add('opacity-100', 'translate-y-0');
         }, 450);
       }
     });
@@ -123,9 +137,9 @@ const t = getContent(locale);
       description.classList.remove('opacity-100', 'translate-y-0');
       description.classList.add('opacity-0', 'translate-y-2');
     }
-    if (discordBtn) {
-      discordBtn.classList.remove('opacity-100', 'translate-y-0');
-      discordBtn.classList.add('opacity-0', 'translate-y-2');
+    if (actions) {
+      actions.classList.remove('opacity-100', 'translate-y-0');
+      actions.classList.add('opacity-0', 'translate-y-2');
     }
 
     setTimeout(() => {
