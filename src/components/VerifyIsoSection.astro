@@ -50,11 +50,11 @@ try {
       <h2 class="text-4xl sm:text-6xl font-bold font-display tracking-tight">Check your download</h2>
       <p class="text-on-surface-muted text-lg sm:text-xl mt-4">
         Pick the ISO you downloaded and we will check its signature right here in your browser.
-        <strong>Your file never leaves your computer</strong> — nothing is uploaded anywhere.
+        <strong>Your file never leaves your computer</strong>. Nothing is uploaded anywhere.
       </p>
     </header>
 
-    <div class="bg-surface-default rounded-lg border border-neutral-100 p-8 sm:p-10">
+    <div>
       <label
         for="iso-input"
         class="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border-2 border-dashed border-neutral-100 bg-surface-muted px-6 py-12 text-center cursor-pointer hover:border-primary/50 transition-colors"
@@ -139,13 +139,13 @@ try {
         result.classList.remove('hidden');
         if (match) {
           result.innerHTML = `
-            <div class="rounded-[var(--radius-md)] border border-neutral-100 bg-surface-muted p-6">
+            <div class="rounded-[var(--radius-md)] bg-surface-default p-6">
               <p class="font-display text-lg font-semibold text-primary mb-1">Signature verified</p>
               <p class="text-sm text-on-surface-muted">This ISO is the official <strong>${match.base} · ${match.boot}</strong> image of <strong>${match.version}</strong>. You are good to flash it.</p>
             </div>`;
         } else {
           result.innerHTML = `
-            <div class="rounded-[var(--radius-md)] border border-neutral-100 bg-surface-muted p-6">
+            <div class="rounded-[var(--radius-md)] bg-surface-default p-6">
               <p class="font-display text-lg font-semibold text-on-surface-default mb-1">Signature not recognized</p>
               <p class="text-sm text-on-surface-muted mb-4">This file does not match any of the official signatures we know. It may be an older release, or the download may be incomplete. Downloading it again is the safest move.</p>
               <p class="text-xs text-on-surface-muted font-mono break-all">SHA-256: ${digest}</p>

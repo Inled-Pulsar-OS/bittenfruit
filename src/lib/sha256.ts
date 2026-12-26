@@ -1,7 +1,7 @@
 /**
  * Incremental SHA-256 for the browser.
- * Used to verify downloaded ISOs fully client-side — the file never leaves
- * the user's machine. Feed chunks of any size with `update()`, then call
+ * Used to verify downloaded ISOs fully client-side (the file never leaves
+ * the user's machine). Feed chunks of any size with `update()`, then call
  * `hex()` for the final digest.
  */
 

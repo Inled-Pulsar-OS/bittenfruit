@@ -1,63 +1,54 @@
 ---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
 
+// Real lucide-static SVGs read at build time, in the same order as the translated items.
+const LUCIDE = resolve('node_modules/lucide-static/icons');
+function lucideIcon(name: string): string {
+  return readFileSync(resolve(LUCIDE, `${name}.svg`), 'utf-8')
+    .replace(/<!--[\s\S]*?-->/, '')
+    .replace(/class="[^"]*"/, '')
+    .replace(/width="\d+"/, '')
+    .replace(/height="\d+"/, '');
+}
+const phoneIcons = ['monitor', 'smartphone', 'terminal', 'clipboard-copy', 'touchpad', 'bell'].map(lucideIcon);
+
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
-
-// Icon paths stay in code; titles and descriptions come from the locale file.
-const phoneIcons = [
-  ["M8 3 4 7l4 4", "M4 7h16", "m16 21 4-4-4-4", "M20 17H4"],
-  ["M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"],
-  ["M12 19h8", "m4 17 6-6-6-6"],
-  [
-    "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2",
-    "M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z",
-  ],
-  [
-    "M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8",
-    "M10 19v-3.96 3.15",
-    "M7 19h5",
-    "M16 12h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z",
-  ],
-];
 ---
 
 <section
   id="pulsar-phone"
   aria-label={t.phone.aria}
-  class="relative bg-[#f5f5f7] text-[#1d1d1f] border-t border-neutral-100 overflow-hidden py-24 sm:py-36"
+  class="relative bg-surface-default text-[#1d1d1f] border-t border-neutral-100 overflow-hidden py-16 sm:py-24"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-    <!-- Logo centered -->
-    <div class="flex justify-center mb-12 sm:mb-16">
-      <img
-        src="https://hosted.inled.es/cdn/pulsar-phone-logo-pulsarphone.png"
-        alt={t.phone.logoAlt}
-        class="w-12 h-12 sm:w-16 sm:h-16 rounded-[12px] sm:rounded-[16px] bg-neutral-200 border border-neutral-300 object-cover shadow-inner"
-        width="48"
-        height="48"
-        loading="lazy"
-      />
-    </div>
-
-    <span class="text-primary font-semibold text-sm tracking-wide uppercase mb-6 block">
+    <img
+      src="https://hosted.inled.es/cdn/pulsar-phone-logo-pulsarphone.png"
+      alt={t.phone.logoAlt}
+      class="mx-auto mb-5 w-12 h-12 rounded-[12px] object-cover"
+      width="48"
+      height="48"
+      loading="lazy"
+    />
+    <span class="text-primary font-semibold text-sm tracking-wide uppercase mb-3 block">
       {t.phone.eyebrow}
     </span>
-    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display text-[#1d1d1f] mb-8 leading-tight">
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-[#1d1d1f] mb-4 leading-tight">
       {t.phone.title}
     </h2>
-    <p class="text-lg sm:text-xl text-on-surface-muted leading-relaxed mb-16 max-w-2xl mx-auto">
+    <p class="text-base sm:text-lg text-on-surface-muted leading-relaxed mb-12 max-w-xl mx-auto">
       {t.phone.body}
     </p>
 
-    <!-- Features: 3 columns, each item left-aligned; incomplete rows stay centered -->
-    <div class="flex flex-wrap justify-center gap-x-12 gap-y-14 text-left">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9 text-left">
       {t.phone.items.map((feature, index) => (
-        <div class="gsap-bento-card flex w-full flex-col items-start md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-2rem)]">
-          <div class="size-11 rounded-[var(--radius-md)] bg-primary/10 text-primary flex items-center justify-center mb-5">
+        <div class="gsap-bento-card flex items-start gap-4">
+          <div class="size-10 shrink-0 rounded-[var(--radius-md)] bg-primary/10 text-primary flex items-center justify-center">
             <svg
-              class="size-6"
+              class="size-5"
               fill="none"
               stroke="currentColor"
               stroke-width="1.8"
@@ -65,16 +56,25 @@ const phoneIcons = [
               stroke-linejoin="round"
               viewBox="0 0 24 24"
               aria-hidden="true"
-            >
-              {(phoneIcons[index] ?? []).map((d) => <path d={d} />)}
-            </svg>
+              set:html={phoneIcons[index]}
+            />
           </div>
-          <p class="text-on-surface-muted text-[15px] sm:text-base leading-relaxed">
-            <strong class="text-on-surface-default font-semibold">{feature.title}</strong>
-            {' '}{feature.description}
+          <p class="text-on-surface-muted text-[15px] leading-relaxed">
+            <strong class="text-on-surface-default font-semibold block">{feature.title}</strong>
+            {feature.description}
           </p>
         </div>
       ))}
     </div>
+
+    <a
+      href={t.phone.moreUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label={t.phone.moreAria}
+      class="inline-block mt-12 text-secondary hover:underline text-lg font-medium"
+    >
+      {t.phone.more} &rarr;
+    </a>
   </div>
 </section>

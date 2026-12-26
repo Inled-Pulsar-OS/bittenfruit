@@ -1,5 +1,6 @@
 ---
-import { fill } from '@/i18n';
+import { fill, getContent } from '@/i18n';
+import { getLocale } from '@/i18n/config';
 
 interface Props {
   src: string;
@@ -9,6 +10,8 @@ interface Props {
   videoId?: string;
   maximizeLabel?: string;
   closeLabel?: string;
+  /** Dentro de una tarjeta: sin borde, sombra ni esquinas propias, ocupa todo el ancho. */
+  flush?: boolean;
 }
 
 const {
@@ -19,13 +22,19 @@ const {
   videoId,
   maximizeLabel = 'Maximize {name}',
   closeLabel = 'Close video',
+  flush = false,
 } = Astro.props;
+
+const lb = (getContent(getLocale(Astro.url.pathname)).lightbox ?? {}) as Record<string, string>;
+const seekLabel = lb.seek ?? 'Seek';
+const playLabel = lb.play ?? 'Play';
+const pauseLabel = lb.pause ?? 'Pause';
 
 const lightboxId = videoId || `lb-${ariaLabel.toLowerCase().replace(/\s+/g, '-')}`;
 const isImage = kind === 'image';
 ---
 
-<article class="relative group overflow-hidden rounded-[32px] border border-neutral-200 bg-black aspect-video w-full shadow-xl max-w-[640px]">
+<article class={flush ? "relative group overflow-hidden bg-black aspect-video w-full" : "relative group overflow-hidden rounded-[32px] border border-neutral-200 bg-black aspect-video w-full shadow-xl max-w-[640px]"}>
   {isImage ? (
     <img
       src={src}
@@ -102,6 +111,23 @@ const isImage = kind === 'image';
       ></video>
     )}
 
+    {!isImage && (
+      <div
+        class="absolute left-3 right-3 bottom-3 z-30 flex items-center gap-3 rounded-full bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 text-white text-xs"
+        data-controls
+        data-play-label={playLabel}
+        data-pause-label={pauseLabel}
+      >
+        <button type="button" data-toggle class="size-8 shrink-0 rounded-full flex items-center justify-center hover:bg-white/15" aria-label={pauseLabel}>
+          <svg data-icon-pause class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+          <svg data-icon-play class="size-4 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+        </button>
+        <span data-current class="tabular-nums w-10 text-right">0:00</span>
+        <input type="range" data-seek min="0" max="1000" value="0" step="1" aria-label={seekLabel} class="flex-1 h-1 accent-white cursor-pointer" />
+        <span data-duration class="tabular-nums w-10">0:00</span>
+      </div>
+    )}
+
     <!-- Boton central CERRAR -->
     <button
       class="absolute -top-3 -right-3 z-30 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white shadow-xl transition-colors hover:bg-white/20 border border-white/10"
@@ -162,6 +188,64 @@ const isImage = kind === 'image';
     demoObserver?.disconnect();
     demoObserver = null;
   }
+
+
+  // Make sure demos always loop, even if the browser ends playback early.
+  document.addEventListener('ended', (e) => {
+    const v = e.target;
+    if (v instanceof HTMLVideoElement && (v.hasAttribute('data-demo-video') || v.closest('[data-lightbox]'))) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }
+  }, true);
+
+  // Lightbox controls: play/pause and a seek slider.
+  const fmt = (t: number) => {
+    if (!isFinite(t)) return '0:00';
+    const m = Math.floor(t / 60);
+    return `${m}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  };
+  function initControls() {
+    document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((lightbox) => {
+      if (lightbox.dataset.controls) return;
+      const video = lightbox.querySelector('video');
+      const bar = lightbox.querySelector<HTMLElement>('[data-controls]');
+      if (!video || !bar) return;
+      lightbox.dataset.controls = '1';
+      const seek = bar.querySelector<HTMLInputElement>('[data-seek]')!;
+      const cur = bar.querySelector<HTMLElement>('[data-current]')!;
+      const dur = bar.querySelector<HTMLElement>('[data-duration]')!;
+      const toggle = bar.querySelector<HTMLButtonElement>('[data-toggle]')!;
+      const iconPlay = bar.querySelector('[data-icon-play]')!;
+      const iconPause = bar.querySelector('[data-icon-pause]')!;
+      let dragging = false;
+      const sync = () => {
+        if (!dragging && video.duration) seek.value = String((video.currentTime / video.duration) * 1000);
+        cur.textContent = fmt(video.currentTime);
+        dur.textContent = fmt(video.duration);
+      };
+      const icons = () => {
+        const paused = video.paused;
+        iconPlay.classList.toggle('hidden', !paused);
+        iconPause.classList.toggle('hidden', paused);
+        toggle.setAttribute('aria-label', (paused ? bar.dataset.playLabel : bar.dataset.pauseLabel) ?? '');
+      };
+      video.addEventListener('timeupdate', sync);
+      video.addEventListener('loadedmetadata', sync);
+      video.addEventListener('play', icons);
+      video.addEventListener('pause', icons);
+      seek.addEventListener('pointerdown', () => (dragging = true));
+      seek.addEventListener('input', () => {
+        if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
+        cur.textContent = fmt(video.currentTime);
+      });
+      seek.addEventListener('change', () => (dragging = false));
+      seek.addEventListener('pointerup', () => (dragging = false));
+      toggle.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+    });
+  }
+  initControls();
+  document.addEventListener('astro:page-load', initControls);
 
   mountLightboxes();
   initDemoVideos();

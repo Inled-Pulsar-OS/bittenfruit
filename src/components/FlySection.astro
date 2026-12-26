@@ -1,0 +1,65 @@
+---
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+import MaximizableVideo from '@/components/MaximizableVideo.astro';
+
+const locale = getLocale(Astro.url.pathname);
+const t = getContent(locale);
+const f = t.fly;
+const HOSTED = 'https://hosted.inled.es/cdn/';
+---
+
+<section id="fly" aria-label={f.aria} class="bg-[#f5f5f7] text-[#1d1d1f] border-t border-neutral-100 py-24 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <article class="gsap-bento-card bg-surface-default rounded-[var(--radius-xl)] overflow-hidden flex flex-col">
+      <!-- The YouTube player loads only after the user clicks play -->
+      <div class="aspect-video overflow-hidden bg-black" data-yt data-src={f.flydrop.demoUrl} data-title={f.flydrop.demoAria}>
+        <button type="button" class="w-full h-full flex items-center justify-center text-white" aria-label={f.flydrop.demoPlay}>
+          <svg class="size-16 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11" fill-opacity=".15" /><path d="M10 8l6 4-6 4z" /></svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+      <img src={`${HOSTED}flydrop.svg`} alt={f.flydrop.logoAlt} class="size-14 mb-4" width="56" height="56" loading="lazy" />
+      <h2 class="text-3xl sm:text-4xl font-bold font-display mb-3">{f.flydrop.title}</h2>
+      <p class="text-on-surface-muted leading-relaxed ">{f.flydrop.body}</p>
+      </div>
+    </article>
+
+    <article class="gsap-bento-card bg-surface-default rounded-[var(--radius-xl)] overflow-hidden flex flex-col">
+      <div>
+        <MaximizableVideo
+          flush
+          src={`${HOSTED}pulsar-pulsaros-2.0-flyplay.webm`}
+          poster="/assets/notable/flyplay.webp"
+          ariaLabel={f.flyplay.title}
+          videoId="flyplay-demo"
+        />
+      </div>
+      <div class="p-6 sm:p-8">
+      <img src={`${HOSTED}flyplay.svg`} alt={f.flyplay.logoAlt} class="size-14 mb-4" width="56" height="56" loading="lazy" />
+      <h2 class="text-3xl sm:text-4xl font-bold font-display mb-3">{f.flyplay.title}</h2>
+      <p class="text-on-surface-muted leading-relaxed ">{f.flyplay.body}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  function initYt() {
+    document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+      const btn = box.querySelector('button');
+      btn?.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = box.dataset.src ?? '';
+        iframe.title = box.dataset.title ?? '';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.className = 'w-full h-full border-0';
+        box.replaceChildren(iframe);
+      }, { once: true });
+    });
+  }
+  document.addEventListener('astro:page-load', initYt);
+  if (document.readyState !== 'loading') initYt();
+  else document.addEventListener('DOMContentLoaded', initYt);
+</script>

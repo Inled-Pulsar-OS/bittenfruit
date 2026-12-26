@@ -1,0 +1,135 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import { brand } from '@/data/es-extra';
+
+const kit = [
+  { name: 'Logotipo horizontal, fondo claro', file: 'pulsar-os-horizontal-B-light' },
+  { name: 'Logotipo horizontal, fondo oscuro', file: 'pulsar-os-horizontal-B-dark' },
+  { name: 'Isotipo a color', file: 'pulsar-mark' },
+  { name: 'Isotipo monocromo negro', file: 'pulsar-mark-mono-ink' },
+  { name: 'Isotipo monocromo blanco', file: 'pulsar-mark-mono-white' },
+  { name: 'Isotipo monocromo azul', file: 'pulsar-mark-mono-blue' },
+];
+---
+
+<Layout title="Identidad de marca | Pulsar OS" description={brand.description} hreflangOnly={['es']}>
+  <article class="bg-surface-default text-on-surface-default">
+    <header class="px-4 sm:px-6 pt-20 sm:pt-28 pb-16 text-center max-w-4xl mx-auto">
+      <p class="text-primary font-semibold text-[15px] mb-3">Marca</p>
+      <h1 class="font-runde text-5xl sm:text-7xl font-bold tracking-tight text-balance">{brand.title}</h1>
+      <p class="text-on-surface-muted text-lg sm:text-xl mt-6 text-balance">
+        Cómo se ve y se escribe Pulsar OS: logotipo, tipografía y color de destacado, con los archivos para descargar.
+      </p>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-28">
+
+      <section aria-labelledby="logo">
+        <h2 id="logo" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Logotipo</h2>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="rounded-[var(--radius-xl)] border border-neutral-100 bg-white flex items-center justify-center min-h-[240px] p-10">
+            <img src="/brand/pulsar-os-horizontal-B-light.svg" alt="Logotipo horizontal de Pulsar OS para fondos claros" class="h-16 sm:h-20 w-auto" />
+          </div>
+          <div class="rounded-[var(--radius-xl)] bg-[#0c0d14] flex items-center justify-center min-h-[240px] p-10">
+            <img src="/brand/pulsar-os-horizontal-B-dark.svg" alt="Logotipo horizontal de Pulsar OS para fondos oscuros" class="h-16 sm:h-20 w-auto" />
+          </div>
+        </div>
+        <p class="text-on-surface-muted text-[15px] mt-4 max-w-2xl">
+          Dos esferas y el nombre en Open Runde. Usa la versión clara sobre fondos claros y la oscura sobre fondos oscuros.
+        </p>
+      </section>
+
+      <section aria-labelledby="isotipo">
+        <h2 id="isotipo" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Isotipo y versiones monocromo</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div class="rounded-[var(--radius-xl)] border border-neutral-100 aspect-square flex flex-col items-center justify-center gap-4 p-6">
+            <BrandMark class="w-20" id="m1" />
+            <span class="text-[13px] text-on-surface-muted">A color</span>
+          </div>
+          <div class="rounded-[var(--radius-xl)] bg-surface-muted aspect-square flex flex-col items-center justify-center gap-4 p-6">
+            <BrandMark class="w-20" mono="#14151C" />
+            <span class="text-[13px] text-on-surface-muted">Negro</span>
+          </div>
+          <div class="rounded-[var(--radius-xl)] bg-[#14151C] aspect-square flex flex-col items-center justify-center gap-4 p-6">
+            <BrandMark class="w-20" mono="#ffffff" />
+            <span class="text-[13px] text-white/70">Blanco</span>
+          </div>
+          <div class="rounded-[var(--radius-xl)] border border-neutral-100 aspect-square flex flex-col items-center justify-center gap-4 p-6">
+            <BrandMark class="w-20" mono={brand.accent} />
+            <span class="text-[13px] text-on-surface-muted">Azul</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tipografia">
+        <h2 id="tipografia" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Tipografía</h2>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="rounded-[var(--radius-xl)] bg-surface-muted p-8">
+            <p class="font-runde text-5xl font-bold tracking-tight">Aa</p>
+            <p class="font-runde text-2xl font-semibold mt-4">Open Runde</p>
+            <p class="text-on-surface-muted text-[15px] mt-1">Títulos y destacados, y el reloj del sistema. Semibold y Bold. Licencia SIL OFL.</p>
+          </div>
+          <div class="rounded-[var(--radius-xl)] bg-surface-muted p-8">
+            <p class="text-5xl font-semibold tracking-tight">Aa</p>
+            <p class="text-2xl font-medium mt-4">Inter</p>
+            <p class="text-on-surface-muted text-[15px] mt-1">Texto, listas, menús, botones y etiquetas. Regular y Medium. Licencia SIL OFL.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="color">
+        <h2 id="color" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Color de destacado</h2>
+        <div class="grid md:grid-cols-[minmax(0,320px)_1fr] gap-5 items-stretch">
+          <div class="rounded-[var(--radius-xl)] bg-primary text-on-surface-inverse p-7 min-h-[180px] flex flex-col justify-end">
+            <p class="font-runde text-2xl font-bold">Azul</p>
+            <p class="text-[15px]">#0071E3</p>
+          </div>
+          <div class="rounded-[var(--radius-xl)] border border-neutral-100 p-7 flex flex-col justify-center gap-4 items-start">
+            <span class="inline-flex bg-primary text-on-surface-inverse rounded-full px-5 py-2.5 font-medium">Botón principal</span>
+            <span class="text-primary font-medium">Enlace destacado</span>
+            <p class="text-on-surface-muted text-[13px]">Texto blanco sobre este azul: contraste 4,7:1.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="uso">
+        <h2 id="uso" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Uso básico</h2>
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-6 text-[15px] sm:text-base leading-relaxed">
+          <div>
+            <p class="font-semibold mb-2">Espacio y tamaño</p>
+            <ul class="list-disc pl-5 text-on-surface-muted space-y-1.5">
+              <li>Deja alrededor del logotipo un margen libre igual al diámetro de la esfera pequeña.</li>
+              <li>Tamaño mínimo del logotipo horizontal: 24 px de alto en pantalla. Por debajo, usa solo el isotipo.</li>
+              <li>Tamaño mínimo del isotipo: 16 px.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-2">Qué no hacer</p>
+            <ul class="list-disc pl-5 text-on-surface-muted space-y-1.5">
+              <li>Deformarlo, girarlo o separar las esferas.</li>
+              <li>Cambiar sus colores o añadirle sombras, contornos o brillos.</li>
+              <li>Reescribir el nombre con otra tipografía.</li>
+              <li>Ponerlo sobre fotos con mucho detalle.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="descargas">
+        <h2 id="descargas" class="font-runde text-3xl sm:text-4xl font-bold tracking-tight mb-8">Descargas</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {kit.map((k) => (
+            <li class="rounded-[var(--radius-lg)] border border-neutral-100 px-5 py-4 flex items-center justify-between gap-4">
+              <span class="text-[15px]">{k.name}</span>
+              <span class="flex gap-3 shrink-0 text-[15px] font-medium">
+                <a class="text-primary hover:underline" href={`/brand/${k.file}.svg`} download>SVG</a>
+                <a class="text-primary hover:underline" href={`/brand/${k.file}.png`} download>PNG</a>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </article>
+</Layout>

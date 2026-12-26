@@ -24,7 +24,7 @@ const AVATARS = [
   <header id="hero-text" class="max-w-4xl mx-auto flex flex-col items-center z-10">
 
 
-    <h1 class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-6 text-balance" set:html={t.hero.titleHtml} />
+    <h1 style="font-family: 'Open Runde', var(--font-display);" class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-6 text-balance" set:html={t.hero.titleHtml} />
 
     <!-- Rotating pull-up subhead (GSAP: one phrase pulls up at a time) -->
     <div class="gsap-reveal-hero pull-up-viewport relative h-[52px] sm:h-[68px] overflow-hidden w-full mb-8">
@@ -67,7 +67,7 @@ const AVATARS = [
     </div>
 
     <!-- Community trust band -->
-    <div class="gsap-reveal-hero community-band flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+    <div class="gsap-reveal-hero community-band flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-3 mb-12 lg:-mx-40 lg:flex-nowrap">
       <span class="text-[15px] text-on-surface-muted">{t.hero.madeBy}</span>
       <div class="avatar-stack inline-flex items-center space-x-[-3px]">
         {AVATARS.map((person) => (
@@ -85,7 +85,14 @@ const AVATARS = [
       <span class="text-[15px] text-on-surface-muted">
         {t.hero.trust} <span class="text-on-surface-default font-medium">{t.hero.trustSource}</span>
       </span>
+      <span class="text-[15px] text-on-surface-muted inline-flex items-center gap-2">
+        {locale === 'es' ? 'Destacado en' : 'Featured on'}
+        <a href="https://distrowatch.com/table.php?distribution=pulsar" target="_blank" rel="noopener nofollow" aria-label="DistroWatch" class="opacity-80 hover:opacity-100 transition-opacity">
+          <img src="/assets/press/distrowatch.webp" alt="DistroWatch" class="h-5 w-auto" width="187" height="24" loading="lazy" decoding="async" />
+        </a>
+      </span>
     </div>
+
   </header>
 
 </section>

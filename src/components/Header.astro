@@ -7,17 +7,6 @@ import LanguageSelector from '@/components/LanguageSelector.astro';
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
 
-const navLinks = [
-  { label: t.nav.overview, href: '#hero-trigger', ev: 'page_open' },
-  { label: t.nav.features, href: '#interactive-story-section', ev: 'page_open' },
-  { label: t.nav.editions, href: '#editions-section', ev: 'page_open' },
-  { label: t.nav.faq, href: '#faq-section', ev: 'page_open' },
-  { label: t.nav.appStore, href: 'https://store-os.inled.es/', external: true, ev: 'store_open' },
-  { label: t.nav.help, href: 'https://help.inled.es/docs/pulsar-os/', external: true, ev: 'docs_open' },
-  { label: t.nav.bug, href: 'https://bugme-os.inled.es/', external: true, ev: 'bug_open' },
-  { label: t.nav.rss, href: 'https://feed-os.inled.es/', external: true, ev: 'rss_open' },
-  { label: t.nav.resources, href: 'https://os.inled.es/resources/', external: true, ev: 'page_open' },
-];
 ---
 
 <!-- Apple-Style Translucent Local Sub-Header -->
@@ -26,28 +15,18 @@ const navLinks = [
 
     <!-- Left: Apple-Style Product Lockup -->
     <a href={locale === 'en' ? '/' : `/${locale}/`} aria-label={t.nav.home} class="flex items-center gap-2 group">
-      <img src="/favicon.png" alt="" class="size-6.5 object-contain group-hover:scale-105 transition-transform" aria-hidden="true" />
-      <span class="font-display font-semibold text-base sm:text-lg text-on-surface-default tracking-tight group-hover:text-primary transition-colors leading-none">
-        PulsarOS <span class="font-normal text-on-surface-muted font-text text-sm sm:text-base">Bitten Fruit</span>
-      </span>
+      <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-light.svg" alt="PulsarOS" class="h-7 w-auto dark:hidden" />
+      <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-dark.svg" alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
     </a>
 
-    <!-- Right: Desktop Navigation Links, Language Selector & Download CTA -->
-    <nav aria-label={t.nav.primary} class="flex items-center gap-3 sm:gap-5">
-      <div class="hidden md:flex items-center gap-6">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noopener noreferrer" : undefined}
-            data-ev={link.ev}
-            data-ev-m={link.label}
-            class="text-on-surface-muted hover:text-on-surface-default text-[12px] font-medium transition-colors"
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
+    <!-- Right: comunidad, idioma y descarga -->
+    <nav aria-label={t.nav.primary} class="flex items-center gap-3 sm:gap-4">
+      <a href="https://link.inled.es/discord" target="_blank" rel="noopener noreferrer" data-ev="discord_join" aria-label="Discord" class="text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+      </a>
+      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener noreferrer" data-ev="telegram_join" aria-label="Telegram" class="text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
+        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+      </a>
 
       <LanguageSelector locale={locale} label={t.nav.language} pathname={Astro.url.pathname} />
 

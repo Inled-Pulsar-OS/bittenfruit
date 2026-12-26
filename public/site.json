@@ -1,27 +1,45 @@
 [
   {
+    "title": "Our own apps",
+    "description": "Finder, QuickTime Player, System Settings, System Monitor and more are no longer GNOME apps. They are our own, made to replicate the macOS ones, and they are easier to maintain. They use Pulsar UIKit instead of GTK, and anyone can make apps with it. The App Store uses it too.",
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-our-apps-custom-apps.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-our-apps-custom-apps.webp"
+  },
+  {
+    "title": "Desktop Widgets",
+    "description": "Widgets on your desktop, interoperable with each other and with our own WidgetKit specification.",
+    "video": "https://hosted.inled.es/cdn/pulsaros-2.0-widgets.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsaros-2.0-widgets.webp"
+  },
+  {
+    "title": "Control Center and Notification Center",
+    "description": "A new Control Center and a new Notification Center. You can pin Control Center settings as shortcuts in the top bar.",
+    "video": "https://hosted.inled.es/cdn/pulsaros-2.0-cc-independientes.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsaros-2.0-cc-independientes.webp"
+  },
+  {
     "title": "Touch & Face ID",
     "description": "Touch ID and Face ID, with protection against identity theft",
-    "video": "/videos/touch-face-id.webm",
-    "poster": "/videos/touch-face-id.webp"
+    "video": "https://hosted.inled.es/cdn/pulsaros-pulsar-2.0-face-id.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsaros-pulsar-2.0-face-id.webp"
   },
   {
     "title": "Live Wallpapers",
-    "description": "Live wallpapers on the desktop and login screen. Lock screen support in progress.",
-    "video": "/videos/live-wallpaper.webm",
-    "poster": "/videos/live-wallpaper.webp"
+    "description": "Live wallpapers on the desktop and the login screen. Now they also work on the lock screen.",
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-live-wallpaper-supra.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-live-wallpaper-supra.webp"
   },
   {
     "title": "Liquid Glass",
-    "description": "A gorgeous, translucent material design that flows across the UI. Depth, light, and refinement in every surface. Made by our contributor Angelo, expert in UI",
+    "description": "A translucent material design across the UI, now with two new types of Liquid Glass. Made by our contributor Angelo, expert in UI.",
     "video": "/videos/liquid-glass.webm",
     "poster": "/videos/liquid-glass.webp"
   },
   {
     "title": "Notch",
-    "description": "What you always wanted from the notch on your MacOS, and you had to install a thousand plugins, here it is all in one.",
-    "video": "/videos/notch.webm",
-    "poster": "/videos/notch.webp"
+    "description": "What you always wanted from the notch on your Mac, and you had to install a thousand plugins, here it is all in one. Now based on Isle.",
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-notch-isle.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-notch-isle.webp"
   },
   {
     "title": "Circle to Search",
@@ -38,20 +56,14 @@
   {
     "title": "Real Global Menu",
     "description": "No Linux distro has this on GNOME. A true global menu bar at the top of the screen, just like macOS, for every app.",
-    "video": "/videos/global-menu.webm",
-    "poster": "/videos/global-menu.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-global-menu.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-global-menu.webp"
   },
   {
     "title": "Pulsar VPN",
     "description": "Forget the headache of Wireguard: Pulsar OS comes with a simple interface for Tailscale, just log in and go",
-    "video": "https://hosted.inled.es/cdn/pulsar-vpn-static-pulsar-demos.png",
-    "poster": "https://hosted.inled.es/cdn/pulsar-vpn-static-pulsar-demos.png"
-  },
-  {
-    "title": "Pulsar Windows",
-    "description": "Windows apps as native apps on desktop. Below, a real Windows consuming as little as possible. You don't need to activate Windows to use it.",
-    "video": "/videos/pulsar-windows.webm",
-    "poster": "/videos/pulsar-windows.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png"
   },
   {
     "title": "File vault (encryption)",
@@ -62,14 +74,14 @@
   {
     "title": "The Best Spotlight",
     "description": "Say goodbye to the shitty spotlight that Apple created for the latest macOS. This spotlight is smart and can do a lot more things than the macOS one.",
-    "video": "/videos/spotlight.webm",
-    "poster": "/videos/spotlight.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-spotlight.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-spotlight.webp"
   },
   {
     "title": "Session Restore",
-    "description": "Reboot or power on, and every app, window, and document reopens on its own. Pick up right where you left off. No Linux distro does this",
-    "video": "/videos/session-restore.webm",
-    "poster": "/videos/session-restore.webp"
+    "description": "Reboot or power on, and every app, window, and document reopens on its own. Pick up right where you left off. It also supports hibernation to disk.",
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png"
   },
   {
     "title": "Sayri AI Assistant",
@@ -80,37 +92,25 @@
   {
     "title": "Window Management",
     "description": "Split view, Mission Control gestures, full screen on dynamic workspaces, and fluid window snapping built for power users.",
-    "video": "/videos/window-mode.webm",
-    "poster": "/videos/window-mode.webp"
-  },
-  {
-    "title": "Finder, Rebuilt",
-    "description": "The file manager you already know: Mac-style navigation, previews, tags, and Google Drive, Dropbox, OneDrive, Nextcloud and 50+ cloud providers right where your files live.",
-    "video": "/videos/nautilus-providers.webm",
-    "poster": "/videos/nautilus-providers.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-mission-control.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-mission-control.webp"
   },
   {
     "title": "App Store",
-    "description": "Install any package (pkg, deb, aur, gnome extension, pulsar store), ask AI for security of an app and ask it what is the best app you need.",
-    "video": "/videos/app-store.webm",
-    "poster": "/videos/app-store.webp"
+    "description": "Install any package (pkg, deb, aur, gnome extension, pulsar store), ask AI about the security of an app and ask it what is the best app for you. Now made with Pulsar UIKit.",
+    "video": "https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png",
+    "poster": "https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png"
   },
   {
     "title": "Time Machine",
     "description": "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back.",
-    "video": "/videos/time-machine.webm",
-    "poster": "/videos/time-machine.webp"
-  },
-  {
-    "title": "Recovery, Built In",
-    "description": "The only Linux distribution with an isolated recovery system, specifically designed for the most extreme cases, so you can recover your computer, your data and your system without losing files",
-    "video": "/videos/recovery.webm",
-    "poster": "/videos/recovery.webp"
+    "video": "https://hosted.inled.es/cdn/time-machine-pulsar-pulsaros-2.0.webm",
+    "poster": "https://hosted.inled.es/cdn/time-machine-pulsar-pulsaros-2.0.webp"
   },
   {
     "title": "Keyboard Remap",
     "description": "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa.",
-    "video": "/videos/remap-live-wallpaper.webm",
-    "poster": "/videos/remap-live-wallpaper.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png"
   }
 ]

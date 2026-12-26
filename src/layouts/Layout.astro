@@ -11,6 +11,8 @@ import { getContent } from '@/i18n';
 interface Props {
   title?: string;
   description?: string;
+  /** Si se indica, solo se declaran estos idiomas como alternativas (páginas que no existen en todos). */
+  hreflangOnly?: Array<(typeof LOCALES)[number]>;
 }
 
 const locale = getLocale(Astro.url.pathname);
@@ -19,7 +21,10 @@ const t = getContent(locale);
 const {
   title = t.meta.title,
   description = t.meta.description,
+  hreflangOnly,
 } = Astro.props;
+const altLocales = hreflangOnly ?? LOCALES;
+const xDefault = hreflangOnly?.[0] ?? 'en';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
 const ogImageUrl = new URL('/assets/desktop.png', canonicalURL).href;
@@ -63,7 +68,11 @@ const faqSchema = {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+		<link rel="preconnect" href="https://hosted.inled.es" crossorigin />
+		<link rel="preload" href="/fonts/openrunde/OpenRunde-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
+		<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /></noscript>
 		<link rel="canonical" href={canonicalURL} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
@@ -72,10 +81,10 @@ const faqSchema = {
 		<meta name="theme-color" content="#ffffff" />
 
 		<!-- Language alternates -->
-		{LOCALES.map((item) => (
+		{altLocales.map((item) => (
 			<link rel="alternate" hreflang={LOCALE_TAGS[item]} href={new URL(localizePath(Astro.url.pathname, item), canonicalURL).href} />
 		))}
-		<link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, 'en'), canonicalURL).href} />
+		<link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, xDefault), canonicalURL).href} />
 
 		<!-- Pick the visitor's language on first visit: saved choice, then browser, then IP -->
 		<script is:inline>

@@ -8,17 +8,16 @@ const t = getContent(locale);
 
 // Hrefs stay in code, in the same order as the translated labels.
 const columnHrefs: string[][] = [
-  ['#overview', '#session-restore', '#sayri-ai', '#spotlight-search', '#window-management'],
-  ['#connectivity', '#connectivity', '#connectivity', '#connectivity', '#bento-section'],
-  ['#features', '#features', '#bento-section', '#bento-section'],
-  ['#editions', '#editions', SITE_CONFIG.downloadsUrl, SITE_CONFIG.releasesUrl],
-  [SITE_CONFIG.githubUrl, SITE_CONFIG.bugReportUrl, SITE_CONFIG.feedUrl, SITE_CONFIG.githubUrl, '#intelligence', '#overview'],
+  ['#features-section', '#compatibility', '#pulsar-phone', '#editions-section', '#recovery-section'],
+  [SITE_CONFIG.downloadsUrl, SITE_CONFIG.releasesUrl],
+  ['https://link.inled.es/discord', 'https://link.inled.es/telegram', 'https://link.inled.es/reddit', 'https://link.inled.es/yt'],
+  ['https://help.inled.es/', SITE_CONFIG.bugReportUrl, SITE_CONFIG.feedUrl, SITE_CONFIG.githubUrl],
 ];
 
 const footerDirectory = t.footer.columns.map((column, columnIndex) => ({
   title: column.title,
-  links: column.links.map((label, linkIndex) => {
-    const href = columnHrefs[columnIndex]?.[linkIndex] ?? '#';
+  links: [...column.links, ...(locale === 'es' && columnIndex === 3 ? ['Identidad de marca'] : [])].map((label, linkIndex) => {
+    const href = label === 'Identidad de marca' ? '/es/marca' : (columnHrefs[columnIndex]?.[linkIndex] ?? '#');
     return { label, href, external: href.startsWith('http') };
   }),
 }));
@@ -42,8 +41,8 @@ const footnotesParagraphs = t.footer.footnotes;
     <!-- Section 2: Apple Breadcrumb Trail Bar -->
     <div class="py-2.5 border-b border-neutral-100 flex items-center gap-2 text-[12px]">
       <a href="https://os.inled.es" class="text-on-surface-default hover:text-primary transition-colors flex items-center font-medium">
-        <img src="/favicon.png" alt="PulsarOS" class="size-8 object-contain" />
-        <span>PulsarOS</span>
+        <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-light.svg" alt="PulsarOS" class="h-7 w-auto dark:hidden" />
+        <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-dark.svg" alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
       </a>
       <span class="text-on-surface-muted/50">›</span>
       <span class="text-on-surface-default font-normal">{t.footer.editionLabel}</span>
@@ -53,7 +52,7 @@ const footnotesParagraphs = t.footer.footnotes;
     <nav aria-label={t.footer.aria} class="py-4">
 
       <!-- Desktop Grid (md and up) -->
-      <div class="hidden md:grid md:grid-cols-5 gap-8">
+      <div class="hidden md:grid md:grid-cols-4 gap-8">
         {footerDirectory.map((col) => (
           <div>
             <h3 class="font-semibold text-on-surface-default mb-3 text-[12px] tracking-tight">{col.title}</h3>
@@ -64,7 +63,7 @@ const footnotesParagraphs = t.footer.footnotes;
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    data-ev={link.href.includes('github.com') ? 'github_open' : link.href.includes('discord') ? 'discord_join' : undefined}
+                    data-ev={link.href.includes('github.com') ? 'github_open' : link.href.endsWith('/discord') ? 'discord_join' : link.href.endsWith('/telegram') ? 'telegram_join' : link.href.endsWith('/reddit') ? 'reddit_open' : link.href.endsWith('/yt') ? 'youtube_open' : undefined}
                     class="hover:text-on-surface-default hover:underline transition-colors block text-[12px]"
                   >
                     {link.label}
@@ -108,14 +107,6 @@ const footnotesParagraphs = t.footer.footnotes;
 
     <!-- Section 4: Shop / Ways to Get Action Bar -->
     <div class="py-3 border-b border-neutral-100 text-[12px] text-on-surface-muted" set:html={fill(t.footer.moreWaysHtml, { downloads: SITE_CONFIG.downloadsUrl, github: SITE_CONFIG.githubUrl })} />
-
-    <!-- Social links / Enlaces sociales -->
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-on-surface-muted">
-      <a href="https://link.inled.es/reddit" target="_blank" rel="noopener noreferrer" data-ev="reddit_open" class="hover:text-on-surface-default hover:underline">Reddit</a>
-      <a href="https://link.inled.es/yt" target="_blank" rel="noopener noreferrer" data-ev="youtube_open" class="hover:text-on-surface-default hover:underline">YouTube</a>
-      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener noreferrer" data-ev="telegram_join" class="hover:text-on-surface-default hover:underline">Telegram</a>
-      <a href="https://link.inled.es/discord" target="_blank" rel="noopener noreferrer" data-ev="discord_join" class="hover:text-on-surface-default hover:underline">Discord</a>
-    </div>
 
     <!-- Section 5: Copyright & Legal Bar -->
     <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-on-surface-muted">

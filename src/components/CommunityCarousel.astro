@@ -1,0 +1,80 @@
+---
+import { getLocale } from '@/i18n/config';
+import { getContent, fill } from '@/i18n';
+
+const locale = getLocale(Astro.url.pathname);
+const t = getContent(locale);
+const c = t.community20;
+
+interface Slide {
+  kind: 'image' | 'video';
+  src: string;
+  caption: string;
+  author: string;
+  ratio: number;
+}
+
+// Pulsar OS 2.0 community media, published through the 2.inled.es feed.
+// Read at build time: media goes through 2.inled.es/api/media, which redirects to a fresh signed URL.
+const ORIGIN = 'https://2.inled.es';
+let slides: Slide[] = [];
+try {
+  const res = await fetch(`${ORIGIN}/api/feed.json`, { signal: AbortSignal.timeout(8000) });
+  if (res.ok) {
+    const feed = await res.json();
+    slides = (feed.entries ?? [])
+      .flatMap((e: any) =>
+        (e.media ?? []).map((m: any) => ({
+          kind: m.kind === 'video' ? 'video' : 'image',
+          src: `${ORIGIN}/api/media/${e.channelId}/${e.messageId}/${m.id}`,
+          caption: e.title || e.caption || '',
+          author: e.author?.name ?? '',
+          ratio: m.width && m.height ? m.width / m.height : 16 / 9,
+        })),
+      )
+      .filter((m: Slide) => m.kind === 'image')
+      .slice(0, 10);
+  }
+} catch {
+  // Feed unreachable at build time: the section simply does not render.
+}
+---
+
+{slides.length > 0 && (
+  <section id="community-20" aria-label={c.aria} class="bg-surface-default border-t border-neutral-100 overflow-hidden py-10 sm:py-14">
+    <!-- Cinta decorativa: se mueve sola, se detiene al pasar el ratón y con movimiento reducido -->
+    <div class="marquee" aria-hidden="true">
+      <ul class="marquee-track">
+        {[...slides, ...slides].map((slide) => (
+          <li class="marquee-item" style={`aspect-ratio: ${slide.ratio.toFixed(3)}`}>
+            <img src={slide.src} alt="" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .marquee { overflow: hidden; }
+  .marquee-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: marquee 80s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-item {
+    height: 150px;
+    flex: none;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface-muted);
+  }
+  @media (min-width: 640px) { .marquee-item { height: 190px; } }
+  @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; }
+    .marquee-track { animation: none; }
+  }
+</style>
