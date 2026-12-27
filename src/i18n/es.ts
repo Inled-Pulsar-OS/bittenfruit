@@ -44,6 +44,7 @@ export const es: Content = {
     madeBy: 'Hecho por la comunidad',
     trust: '+1.000 personas confían en PulsarOS',
     trustSource: '(datos de SourceForge)',
+    featuredOn: 'Destacado en',
     avatarSuffix: 'avatar',
   },
 
@@ -78,8 +79,8 @@ export const es: Content = {
         kind: 'video' as const,
       },
       {
-        title: 'Acceso por huella y acceso facial',
-        description: 'Fingerprint login y Face login: inicia sesión y desbloquea con tu huella o con tu cara, como con Touch ID™ y Face ID™ en un Mac.',
+        title: 'Face Login & Touch Login',
+        description: 'Inicia sesión y desbloquea con tu huella o con tu cara, como con Touch ID™ y Face ID™ en un Mac. Incluye soporte para camaras normales o infrarojos, para un nivel superior de seguridad.',
         media: media('touch-face-id'),
         poster: poster('touch-face-id'),
         kind: 'video',
@@ -87,7 +88,7 @@ export const es: Content = {
       {
         title: 'Fondos Animados (Live)',
         description:
-          'Fondos animados en el escritorio y en la pantalla de inicio de sesión. Ahora también funcionan en la pantalla de bloqueo.',
+          'Fondos animados en la pantalla de bloqueo y en tu escritorio, disfruta de los mejores.',
         media: media('live-wallpaper'),
         poster: poster('live-wallpaper'),
         kind: 'video' as const,
@@ -103,7 +104,7 @@ export const es: Content = {
       {
         title: 'Isle',
         description:
-          'Una isla interactiva en la barra superior, en la línea de la Dynamic Island™, que reúne en un solo sitio lo que antes exigía instalar mil plugins.',
+          'Una isla interactiva en la barra superior, en la línea de la Dynamic Island™, que reúne en un solo sitio lo que antes exigía instalar mil plugins, y te ofrecerá de un vistazo la información más importante.',
         media: media('notch'),
         poster: poster('notch'),
         kind: 'video' as const,
@@ -111,7 +112,7 @@ export const es: Content = {
       {
         title: 'Draw to Search y Shake to find',
         description:
-          'Con Draw to Search rodeas cualquier cosa de la pantalla y la buscas en Google, le preguntas a Sayri o copias el texto con OCR. Con Shake to find agitas el ratón y el cursor se agranda para encontrarlo.',
+          'Con Draw to Search rodeas cualquier cosa de la pantalla y la buscas en Google, le preguntas a Sayri o copias el texto con OCR. Con Shake to find agitas el ratón y el cursor se agranda para encontrarlo. Di hola al futuro.',
         media: media('circle-to-search'),
         poster: poster('circle-to-search'),
         kind: 'video',
@@ -119,7 +120,7 @@ export const es: Content = {
       {
         title: 'Cortafuegos de PulsarOS',
         description:
-          'PulsarOS incluye UFW por defecto con nuestra única interfaz de cortafuegos realmente fácil de configurar. Cuando una app intenta escuchar en un puerto, Pulsar te pregunta, así no tienes que pelearte con la configuración.',
+          'Olvídate de pelearte con incómodas configuraciones por terminal, proteje tu ordenador de forma sencilla',
         media: media('firewall'),
         poster: poster('firewall'),
         kind: 'video',
@@ -127,7 +128,7 @@ export const es: Content = {
       {
         title: 'Menú global real',
         description:
-          'Ninguna distro de Linux lo tiene en GNOME. Una verdadera barra de menú global en la parte superior de la pantalla, como en macOS, para todas las apps.',
+          'Los menús de opciones de la barra superior, uno de los detalles más conocidos de macOS pero que menos se replican, nosotros lo ofrecemos.',
         media: media('global-menu'),
         poster: poster('global-menu'),
         kind: 'video',
@@ -135,7 +136,7 @@ export const es: Content = {
       {
         title: 'Pulsar VPN',
         description:
-          'Olvídate del dolor de cabeza de Wireguard: Pulsar OS incluye una interfaz sencilla para Tailscale. Inicia sesión y listo.',
+          'Accede a tu ordenador y otros dispositivos con 3 clics y un correo, sin necesidad de extrañas configuraciones. Utiliza Tailscale.',
         media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
         poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
         kind: 'image',
@@ -175,7 +176,7 @@ export const es: Content = {
       {
         title: 'Iconos tintados y Clear',
         description:
-          'Iconos del sistema redibujados por nosotros, en tinte de color o en gris.',
+          'Estamos a la última tendencia, para que la disfrutes en tu PulsarOS',
         media: '/assets/notable/tinted-icons.webp',
         poster: '/assets/notable/tinted-icons.webp',
         kind: 'image' as const,
@@ -215,7 +216,7 @@ export const es: Content = {
       {
         title: 'Flashback Machine',
         description:
-          'Copias de todo tu sistema, al estilo de Time Machine™, guardadas donde quieras: un servidor de red, uno de los 50 servicios en la nube o un USB. Si tu ordenador se rompe, vuelve a ponerlo todo.',
+          'Cuando actualizas el ordenador nunca más vas a tener un error, presentamos la Flashback Machine, que te permitirá restaurar el ordenador a su estado funcional hasta en las situaciones mñas difíciles',
         media: media('time-machine'),
         poster: poster('time-machine'),
         kind: 'video',
@@ -237,7 +238,7 @@ export const es: Content = {
     title: 'Tu móvil y tu PC, juntos',
     body: 'Pulsar Phone es una app de Android para Pulsar OS. Sin cables y sin cuentas.',
     items: [
-      { title: 'Ve tu PC', description: 'Las pantallas de tu PC en el móvil, con sonido.' },
+      { title: 'Ver tu PC', description: 'Las pantallas de tu PC en el móvil, con sonido.' },
       { title: 'El móvil en tu PC', description: 'La pantalla del móvil en el escritorio, controlada con ratón y teclado.' },
       { title: 'Terminal completa', description: 'Una shell de verdad con teclas especiales.' },
       { title: 'Portapapeles y FlyDrop', description: 'Portapapeles compartido, y archivos, texto y enlaces en ambos sentidos.' },
@@ -252,7 +253,7 @@ export const es: Content = {
   compat: {
     aria: 'Compatibilidad',
     title: 'Compatibilidad',
-    lead: 'Apps de otros sistemas, en tu lista de aplicaciones.',
+    lead: 'Apps de otros sistemas, se ejecutan aqui.',
     ecosystemAlt: 'Logotipos de macOS, Windows, Android y Linux',
     reimsAlt: 'Logotipo de reims vGPU',
     windowsLogoAlt: 'Logotipo de Pulsar Windows',
@@ -261,7 +262,7 @@ export const es: Content = {
       {
         id: 'macos-apps',
         title: 'Apps de macOS',
-        body: 'Descarga archivos .dmg en Seafari y ejecuta las apps como nativas, sin máquina virtual. Está muy verde y depende de un componente externo y cerrado que no distribuimos.',
+        body: 'Descarga archivos .dmg desde Seafari e instalalos, ejecutando las aplicaciones como nativas. Utiliza una tecnología en fase de pruebas, y es externa a nosotros, no se distribuye desde nuestros repositorios.',
         demoAria: 'Demo de apps de macOS',
       },
       {
@@ -319,49 +320,80 @@ export const es: Content = {
     by: 'Compartido por {name}',
   },
 
-  benefits: {
-    aria: 'Por qué Pulsar OS',
-    heading: 'Y mucho más.',
-    items: [
-      {
-        title: 'Cada vez mejor',
-        description:
-          'Gracias a nuestra increible comunidad, somos muchas personas atentas a diferentes cosas y por ello somos capaces de encontrar cosas que mejorar e implementarlas para que tú disfrutes de la comodidad.',
-      },
-      {
-        title: 'Hecho para durar.',
-        description:
-          'Sin obsolescencia. Tu PC recibirá actualizaciones hasta que deje de poder funcionar.',
-      },
-      {
-        title: 'Completamente gratis.',
-        description:
-          'Sin licencias, sin suscripciones, sin cuentas. Descárgalo, instálalo, úsalo. No cuesta nada, hoy y siempre.',
-      },
-      {
-        title: 'La primera distro auditable de extremo a extremo',
-        description:
-          'Todo se procesa en un sistema llamado Github Actions, cuya configuración puedes revisar. La ISO se genera allí, no en nuestros ordenadores, así que somos la primera distro auditable de extremo a extremo.',
-      },
-      {
-        title: 'Una nueva vida para tu viejo Mac o PC',
-        description:
-          'Ese Mac que junta polvo en un cajón puede sentirse nuevo otra vez: la misma comodidad, la misma familiaridad, años más de uso.',
-      },
-      {
-        title: 'Gratis y cómodo.',
-        description:
-          'Sal del ecosistema de Apple sin renunciar a nada de comodidad. Todo está donde esperas, tal y como ya lo conoces.',
-      },
+
+
+  macbook: {
+    aria: 'Del MacBook antiguo al PC insignia',
+    title: 'Desde tu antiguo MacBook hasta tu nuevo PC insignia',
+    lead: 'Pulsar OS se prueba en equipos de hace diez años y en portátiles actuales. Estas cifras son de un caso concreto, no una promesa general.',
+    deviceTitle: 'Nuestro MacBook Air de 2014',
+    deviceSpecs: 'Core i7-4650U · 8 GB de RAM · gráficos HD 5000',
+    videoTitle: 'Face login funcionando en un MacBook Air de 2014',
+    videoText: 'La cámara FaceTime HD, con driver libre, sirve para iniciar sesión con tu cara.',
+    measuredNote: 'Medido en nuestro MacBook Air de 2014. No lo extrapoles a otros equipos.',
+    stats: [
+      { value: '2-3 %', label: 'de CPU en reposo', text: 'tras la optimización' },
+      { value: '24 s → 15-17 s', label: 'de CPU al arrancar el escritorio', text: 'antes 24 s' },
+      { value: '1,4 s', label: 'en despertar de suspensión', text: 'antes 31 s, por un bucle de la firmware ACPI' },
+      { value: '1.x → 2.0', label: 'actualización probada aquí', text: '7 problemas corregidos' },
+      { value: 'FaceTime HD', label: 'y Face login', text: 'cámara con driver libre' },
+      { value: 'Wi-Fi Broadcom', label: 'sin buscar drivers', text: 'asistente Drivers en Ajustes' },
+    ],
+    flagshipTitle: 'Y en un portátil moderno',
+    flagshipText: 'El mismo sistema funciona en un portátil moderno de resolución muy alta con dos pantallas, con Liquid Glass en modo Vivid.',
+    extras: [
+      { title: 'Hecho para durar.', text: 'Sin obsolescencia. Tu PC recibirá actualizaciones hasta que deje de poder funcionar.' },
+      { title: 'Completamente gratis.', text: 'Sin licencias, sin suscripciones, sin cuentas. No cuesta nada, hoy y siempre.' },
+      { title: 'Auditable de extremo a extremo.', text: 'La ISO se genera en GitHub Actions, con una configuración que puedes revisar.' },
     ],
   },
 
-  cloud: {
-    badge: 'Integración con Files',
-    title: 'Compatibilidad nativa con 55 servicios en la nube',
-    subtitle:
-      'Accede a OneDrive, Google Drive, iCloud, Dropbox, Nextcloud y Proton Drive directamente dentro de Files, sin latencia de sincronización.',
-    more: '+ 47 más vía Rclone',
+  brandPage: {
+    metaTitle: 'Identidad de marca | Pulsar OS',
+    description: 'Logotipo, tipografía y color de Pulsar OS, con los archivos del kit para descargar.',
+    eyebrow: 'Marca',
+    title: 'Identidad de marca',
+    lead: 'Cómo se ve y se escribe Pulsar OS: logotipo, tipografía y color de destacado, con los archivos para descargar.',
+    logoTitle: 'Logotipo',
+    logoLightAlt: 'Logotipo horizontal de Pulsar OS para fondos claros',
+    logoDarkAlt: 'Logotipo horizontal de Pulsar OS para fondos oscuros',
+    logoNote: 'Dos esferas y el nombre en Open Runde. Usa la versión clara sobre fondos claros y la oscura sobre fondos oscuros.',
+    markTitle: 'Isotipo y versiones monocromo',
+    markColor: 'A color',
+    markBlack: 'Negro',
+    markWhite: 'Blanco',
+    markBlue: 'Azul',
+    typeTitle: 'Tipografía',
+    typeRundeText: 'Títulos y destacados, y el reloj del sistema. Semibold y Bold. Licencia SIL OFL.',
+    typeInterText: 'Texto, listas, menús, botones y etiquetas. Regular y Medium. Licencia SIL OFL.',
+    colorTitle: 'Color de destacado',
+    colorName: 'Azul',
+    colorSampleButton: 'Botón principal',
+    colorSampleLink: 'Enlace destacado',
+    colorContrast: 'Texto blanco sobre este azul: contraste 4,7:1.',
+    usageTitle: 'Uso básico',
+    spaceTitle: 'Espacio y tamaño',
+    space: [
+      'Deja alrededor del logotipo un margen libre igual al diámetro de la esfera pequeña.',
+      'Tamaño mínimo del logotipo horizontal: 24 px de alto en pantalla. Por debajo, usa solo el isotipo.',
+      'Tamaño mínimo del isotipo: 16 px.',
+    ],
+    dontTitle: 'Qué no hacer',
+    dont: [
+      'Deformarlo, girarlo o separar las esferas.',
+      'Cambiar sus colores o añadirle sombras, contornos o brillos.',
+      'Reescribir el nombre con otra tipografía.',
+      'Ponerlo sobre fotos con mucho detalle.',
+    ],
+    downloadsTitle: 'Descargas',
+    downloads: [
+      'Logotipo horizontal, fondo claro',
+      'Logotipo horizontal, fondo oscuro',
+      'Isotipo a color',
+      'Isotipo monocromo negro',
+      'Isotipo monocromo blanco',
+      'Isotipo monocromo azul',
+    ],
   },
 
   editions: {
@@ -453,9 +485,9 @@ export const es: Content = {
           'La mayoría de las distribuciones tipo Mac que existen ahora las desarrolla una sola persona y solo se ven bien a primera vista, pero luego no son realmente usables. Otras dicen ejecutar apps de Mac, pero están hechas enteramente con IA.',
       },
       {
-        question: '¿Es un sistema real?¿Es otra chapuza viveslopeada? NO.',
+        question: '¿Es un sistema real?¿Es otra chapuza viveslopeada?',
         answer:
-          'Actualmente estamos viendo un auge de distribuciones Linux o incluso sistemas operativos supuestamente hechos desde cero por gente con cero conocimientos, que algunos se definen como vive-coders, e incluso otros son estafas cuyos videos de demostracion son puros mockups html. No caiga en esos scams, confíe en el software libre que puede probar y revisar.',
+          'Actualmente estamos viendo un auge de distribuciones Linux o incluso sistemas operativos supuestamente hechos desde cero por gente con cero conocimientos, que algunos se definen como vive-coders, e incluso otros son estafas cuyos videos de demostracion son puros mockups html. No caiga en esos scams, confíe en el software libre que puede probar y revisar, como PulsarOS.',
       },
       {
         question: '¿Puedo instalarlo en mi MacBook?',
@@ -507,17 +539,9 @@ export const es: Content = {
         description: 'Guías de instalación, hardware, contribución y mucho más.',
       },
       {
-        title: 'Kit de prensa',
+        title: 'Identidad de marca',
         description:
-          '¿Quieres escribir sobre Pulsar OS en internet? Aquí tienes recursos preparados para ello.',
-      },
-      {
-        title: 'Informar de un fallo',
-        description: '¿Algo se ha roto? Cuéntanoslo en BugMe y lo arreglaremos.',
-      },
-      {
-        title: 'Feed RSS',
-        description: 'Suscríbete y recibe cada versión y noticia en tu lector.',
+          'Logotipos, tipografía y color de Pulsar OS, con los archivos para descargar.',
       },
     ],
   },
@@ -543,6 +567,7 @@ export const es: Content = {
         links: ['Ayuda y documentación', 'Informar de un fallo', 'Feed RSS', 'Repositorio de GitHub'],
       },
     ],
+    brandLink: 'Identidad de marca',
     footnotes: [
       '1. Pulsar OS es un proyecto independiente de código abierto, sin afiliación, patrocinio ni respaldo de Apple Inc.',
       '2. ™ Apple, macOS, Mac, iCloud, Finder, QuickTime Player, Spotlight, Time Machine, Mission Control, Touch ID, Face ID, Dynamic Island, AirDrop y AirPlay son marcas comerciales de Apple Inc., registradas en EE. UU. y otros países y regiones. Se mencionan solo para indicar a qué función de macOS equivale cada función de Pulsar OS. Los nombres de las funciones de Pulsar OS son propios.',
@@ -562,7 +587,7 @@ export const es: Content = {
   },
 
   banner: {
-    text: 'Estamos preparando la mayor actualización de Pulsar OS: la versión 2.0',
+    text: 'Atención! Estamos preparando la 2.0, este sitio contiene videos desactualizados por lo que recibirá updates pronto',
     link: 'Únete a Discord para estar al día →',
   },
 

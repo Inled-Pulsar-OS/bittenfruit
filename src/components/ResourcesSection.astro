@@ -1,5 +1,5 @@
 ---
-import { getLocale } from '@/i18n/config';
+import { getLocale, localizePath } from '@/i18n/config';
 import { getContent } from '@/i18n';
 
 const locale = getLocale(Astro.url.pathname);
@@ -9,7 +9,7 @@ const t = getContent(locale);
 const hrefs = [
   'https://store-os.inled.es/',
   'https://help.inled.es/',
-  'https://hosted.inled.es/f/pulsaros',
+  localizePath('/brand', locale),
   'https://bugme-os.inled.es/',
   'https://feed-os.inled.es/',
 ];
@@ -39,8 +39,8 @@ const iconBodies = [
         return (
           <a
             href={hrefs[index]}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={hrefs[index].startsWith('http') ? '_blank' : undefined}
+            rel={hrefs[index].startsWith('http') ? 'noopener noreferrer' : undefined}
             class:list={[
               "group flex flex-col justify-between rounded-[var(--radius-xl)] bg-surface-default p-7 sm:p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1",
               isBottomRow

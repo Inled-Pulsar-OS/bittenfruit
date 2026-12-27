@@ -9,7 +9,7 @@
 ## Main pages
 
 - [Home](https://bittenfruit.inled.es): Features, editions and downloads.
-- [Identidad de marca (es)](https://bittenfruit.inled.es/es/marca): Logo, typography and colour, with downloadable kit (Spanish only).
+- [Brand identity](https://bittenfruit.inled.es/brand): Logo, typography and colour, with downloadable kit (also in /es, /de, /fr, /it).
 - [Pulsar OS](https://os.inled.es): The umbrella project and other editions.
 - [Documentation](https://help.inled.es/docs/pulsar-os/): Install guides, hardware notes and usage docs.
 - [Downloads](https://downloads-os.inled.es): ISOs and install guides.

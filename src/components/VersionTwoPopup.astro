@@ -85,6 +85,15 @@ const t = getContent(locale);
   const description = popup?.querySelector('p');
   const actions = popup?.querySelector('#v2-actions');
 
+  // Una vez descartado (cerrar, Escape, clic fuera o usar un enlace), no vuelve a aparecer.
+  const KEY = 'pulsar-v2-popup-dismissed';
+  function wasDismissed() {
+    try { return localStorage.getItem(KEY) === '1'; } catch { return false; }
+  }
+  function rememberDismissed() {
+    try { localStorage.setItem(KEY, '1'); } catch {}
+  }
+
   function openPopup() {
     if (!overlay || !popup) return;
     overlay.classList.remove('hidden');
@@ -121,6 +130,7 @@ const t = getContent(locale);
 
   function closePopup() {
     if (!overlay || !popup) return;
+    rememberDismissed();
     overlay.classList.add('opacity-0');
     popup.classList.remove('scale-100', 'opacity-100');
     popup.classList.add('scale-95', 'opacity-0');
@@ -164,5 +174,7 @@ const t = getContent(locale);
     }
   });
 
-  setTimeout(() => openPopup(), 800);
+  popup?.querySelectorAll('#v2-actions a').forEach((a) => a.addEventListener('click', rememberDismissed));
+
+  if (!wasDismissed()) setTimeout(() => openPopup(), 800);
 </script>

@@ -1,6 +1,6 @@
 ---
-// Isotipo en línea. Los colores del degradado salen de src/data/es-extra.ts (brand.markGradient).
-import { brand } from '@/data/es-extra';
+// Isotipo en línea. Los colores del degradado salen de src/data/extra.ts (brand.markGradient).
+import { brand } from '@/data/extra';
 interface Props { class?: string; mono?: string; id?: string }
 const { class: cls = '', mono, id = 'bm' } = Astro.props;
 const { from, to } = brand.markGradient;

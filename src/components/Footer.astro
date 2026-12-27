@@ -1,6 +1,6 @@
 ---
 import { SITE_CONFIG } from '@/config/site';
-import { getLocale } from '@/i18n/config';
+import { getLocale, localizePath } from '@/i18n/config';
 import { getContent, fill } from '@/i18n';
 
 const locale = getLocale(Astro.url.pathname);
@@ -16,8 +16,8 @@ const columnHrefs: string[][] = [
 
 const footerDirectory = t.footer.columns.map((column, columnIndex) => ({
   title: column.title,
-  links: [...column.links, ...(locale === 'es' && columnIndex === 3 ? ['Identidad de marca'] : [])].map((label, linkIndex) => {
-    const href = label === 'Identidad de marca' ? '/es/marca' : (columnHrefs[columnIndex]?.[linkIndex] ?? '#');
+  links: [...column.links, ...(columnIndex === 3 ? [t.footer.brandLink] : [])].map((label, linkIndex) => {
+    const href = label === t.footer.brandLink ? localizePath('/brand', locale) : (columnHrefs[columnIndex]?.[linkIndex] ?? '#');
     return { label, href, external: href.startsWith('http') };
   }),
 }));

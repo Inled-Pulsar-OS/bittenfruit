@@ -41,9 +41,7 @@ export function stripLocale(pathname: string): string {
 
 /** Prefix a root-relative path with the locale. English stays unprefixed. */
 export function localizePath(pathname: string, locale: Locale): string {
-  let clean = stripLocale(pathname);
-  // Páginas que solo existen en español: en otros idiomas, enlaza a la portada.
-  if (clean === '/marca' && locale !== 'es') clean = '/';
+  const clean = stripLocale(pathname);
   if (locale === DEFAULT_LOCALE) return clean;
   return clean === '/' ? `/${locale}/` : `/${locale}${clean}`;
 }

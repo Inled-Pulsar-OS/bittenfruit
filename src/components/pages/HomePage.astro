@@ -7,14 +7,11 @@ import CompatibilitySection from '@/components/CompatibilitySection.astro';
 import FlySection from '@/components/FlySection.astro';
 import CommunityCarousel from '@/components/CommunityCarousel.astro';
 import EditionsSection from '@/components/EditionsSection.astro';
-import BenefitsSection from '@/components/BenefitsSection.astro';
 import RecoverySection from '@/components/RecoverySection.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import CommunitySection from '@/components/CommunitySection.astro';
 import MacbookSection from '@/components/MacbookSection.astro';
-import { getLocale } from '@/i18n/config';
 import ResourcesSection from '@/components/ResourcesSection.astro';
-const isEs = getLocale(Astro.url.pathname) === 'es';
 ---
 
 <Layout>
@@ -24,7 +21,7 @@ const isEs = getLocale(Astro.url.pathname) === 'es';
   <CompatibilitySection />
   <PulsarPhoneSection />
   <FlySection />
-  {isEs ? <MacbookSection /> : <BenefitsSection />}
+  <MacbookSection />
   <EditionsSection />
   <RecoverySection />
   <FAQSection />
