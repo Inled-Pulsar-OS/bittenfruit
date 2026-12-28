@@ -2,20 +2,20 @@
 import MaximizableVideo from '@/components/MaximizableVideo.astro';
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { media, poster, ASSETS } from '@/data/media';
 
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
 
-const HOSTED = 'https://hosted.inled.es/cdn/';
 const demos: Record<string, { src: string; poster: string }> = {
-  windows: { src: `${HOSTED}pulsar-windows-pulsar-demos.webm`, poster: `${HOSTED}pulsar-windows-pulsar-demos.webp` },
-  'macos-apps': { src: `${HOSTED}pulsar-pulsaros-2.0-mac-macos-apps-native.webm`, poster: `${HOSTED}pulsar-pulsaros-2.0-mac-macos-apps-native.webp` },
-  'macos-full': { src: `${HOSTED}pulsar-pulsaros-2.0-run-macos-full.webm`, poster: `${HOSTED}pulsar-pulsaros-2.0-run-macos-full.webp` },
+  windows: { src: media('compat-windows'), poster: poster('compat-windows') },
+  'macos-apps': { src: media('compat-macos-apps'), poster: poster('compat-macos-apps') },
+  'macos-full': { src: media('compat-macos-full'), poster: poster('compat-macos-full') },
 };
 const logos: Record<string, { src: string; alt: string }> = {
-  windows: { src: `${HOSTED}pulsar-windows-logo.svg`, alt: t.compat.windowsLogoAlt },
-  'macos-full': { src: `${HOSTED}pulsar-pulsaros-2.0-mac-macos-reims-vgpu-vm.png`, alt: t.compat.reimsAlt },
-  'phone-apps': { src: `${HOSTED}pulsar-phone-logo-pulsarphone.png`, alt: t.compat.phoneLogoAlt },
+  windows: { src: ASSETS.windowsLogo, alt: t.compat.windowsLogoAlt },
+  'macos-full': { src: ASSETS.reimsImage, alt: t.compat.reimsAlt },
+  'phone-apps': { src: ASSETS.phoneLogo, alt: t.compat.phoneLogoAlt },
 };
 ---
 
@@ -27,7 +27,7 @@ const logos: Record<string, { src: string; alt: string }> = {
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <header class="text-center max-w-2xl mx-auto mb-14">
       <img
-        src={`${HOSTED}pulsar-pulsaros-ecosystem-apps-2.0.png`}
+        src={ASSETS.ecosystemApps}
         alt={t.compat.ecosystemAlt}
         class="mx-auto mb-8 w-40 sm:w-52 h-auto"
         width="208"
@@ -56,7 +56,7 @@ const logos: Record<string, { src: string; alt: string }> = {
                 />
               ) : (
                 <img
-                  src="/assets/phone/demo-movil-en-pc.webp"
+                  src={ASSETS.phoneDemoPoster}
                   alt={'imageAlt' in card ? card.imageAlt : ''}
                   class="w-full aspect-video object-cover"
                   width="1920"

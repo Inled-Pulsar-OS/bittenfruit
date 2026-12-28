@@ -1,6 +1,7 @@
 ---
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { media } from '@/data/media';
 
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
@@ -16,7 +17,7 @@ const r = t.recovery;
     </header>
 
     <img
-      src="https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-recovery.png"
+      src={media('recovery-screen')}
       alt={r.imageAlt}
       class="w-full max-w-4xl mx-auto h-auto rounded-[var(--radius-lg)] mb-16"
       width="3276"

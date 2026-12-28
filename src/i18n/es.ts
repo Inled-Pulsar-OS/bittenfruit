@@ -1,4 +1,5 @@
-import { media, poster, type Content } from './en';
+import { media, poster } from '../data/media.ts';
+import type { Content } from './en';
 
 export const es: Content = {
   meta: {
@@ -123,7 +124,7 @@ export const es: Content = {
           'Olvídate de pelearte con incómodas configuraciones por terminal, proteje tu ordenador de forma sencilla',
         media: media('firewall'),
         poster: poster('firewall'),
-        kind: 'video',
+        kind: 'image',
       },
       {
         title: 'Menú global real',
@@ -132,14 +133,6 @@ export const es: Content = {
         media: media('global-menu'),
         poster: poster('global-menu'),
         kind: 'video',
-      },
-      {
-        title: 'Pulsar VPN',
-        description:
-          'Accede a tu ordenador y otros dispositivos con 3 clics y un correo, sin necesidad de extrañas configuraciones. Utiliza Tailscale.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
-        kind: 'image',
       },
       {
         title: 'DiskVault (cifrado de disco)',
@@ -161,32 +154,32 @@ export const es: Content = {
         title: 'FlyDrop',
         description:
           'Envía archivos y texto a dispositivos cercanos. Viene integrado y es compatible con las apps de LocalSend y con Pulsar Phone.',
-        media: 'https://hosted.inled.es/cdn/flydrop.svg',
-        poster: 'https://hosted.inled.es/cdn/flydrop.svg',
+        media: media('flydrop'),
+        poster: poster('flydrop'),
         kind: 'image' as const,
       },
       {
         title: 'FlyPlay',
         description:
           'Envía la pantalla y el audio a un Chromecast o a cualquier tele con Android TV.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-flyplay.webm',
-        poster: '/assets/notable/flyplay.webp',
+        media: media('flyplay'),
+        poster: poster('flyplay'),
         kind: 'video' as const,
       },
       {
         title: 'Iconos tintados y Clear',
         description:
           'Estamos a la última tendencia, para que la disfrutes en tu PulsarOS',
-        media: '/assets/notable/tinted-icons.webp',
-        poster: '/assets/notable/tinted-icons.webp',
+        media: media('tinted-icons'),
+        poster: poster('tinted-icons'),
         kind: 'image' as const,
       },
       {
         title: 'Restaurar sesión',
         description:
           'Reinicia o enciende el equipo y cada app, ventana y documento se reabre sola. Sigue justo donde lo dejaste. También admite hibernación a disco.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png',
+        media: media('session-hibernation'),
+        poster: poster('session-hibernation'),
         kind: 'image' as const,
       },
       {
@@ -209,8 +202,8 @@ export const es: Content = {
         title: 'AppInstall',
         description:
           'Instala cualquier paquete (pkg, deb, aur, extensión de gnome, pulsar store), pregunta a la IA por la seguridad de una app y cuál es la mejor app para ti. Ahora hecha con Pulsar UIKit.',
-        media: 'https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png',
-        poster: 'https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png',
+        media: media('appinstall'),
+        poster: poster('appinstall'),
         kind: 'image' as const,
       },
       {
@@ -225,8 +218,8 @@ export const es: Content = {
         title: 'Remapeo de teclado',
         description:
           '¿Eres más del universo Mac o prefieres mantener los atajos de Linux y Windows? Sin problema: cambia todos los atajos de Mac a Linux y viceversa.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png',
+        media: media('keyboard-remap'),
+        poster: poster('keyboard-remap'),
         kind: 'image' as const,
       },
     ],
@@ -510,7 +503,6 @@ export const es: Content = {
       '¿Atascado con la instalación? ¿Alguna propuesta? ¿Solo quieres saludar? <strong class="text-on-surface-default">Nuestra comunidad es amable y estamos por aquí todos los días</strong>: cualquier duda que tengas, alguien responderá.',
     discordDesc: 'El sitio mas concurrido',
     telegramDesc: 'Preguntas rápidas y noticias.',
-    matrixDesc: 'Abierto y ligero, para los curiosos.',
     githubDesc: 'Echa un vistazo a cómo está hecho todo.',
     auditBefore: '¿Prefieres comprobarlo tú mismo?',
     auditLink: 'Audita el código',

@@ -2,12 +2,12 @@
 import { SITE_CONFIG } from '@/config/site';
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { media, poster } from '@/data/media';
 import MaximizableVideo from '@/components/MaximizableVideo.astro';
 
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
 const e = t.editions;
-const HOSTED = 'https://hosted.inled.es/cdn/';
 ---
 
 <section id="editions-section" aria-label={e.aria} class="py-24 sm:py-32 bg-surface-default px-4 sm:px-6 border-t border-neutral-100">
@@ -21,8 +21,8 @@ const HOSTED = 'https://hosted.inled.es/cdn/';
     <div class="text-center mb-16">
       <div class="flex justify-center mb-6">
         <MaximizableVideo
-          src={`${HOSTED}pulsaros-2.0-installation-demo.webm`}
-          poster={`${HOSTED}pulsaros-2.0-installation-demo.webp`}
+          src={media('install-demo')}
+          poster={poster('install-demo')}
           ariaLabel={e.installDemoAria}
           videoId="install-demo-video"
           maximizeLabel={t.lightbox.maximize}

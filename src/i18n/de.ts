@@ -1,4 +1,5 @@
-import { media, poster, type Content } from './en';
+import { media, poster } from '../data/media.ts';
+import type { Content } from './en';
 
 export const de: Content = {
   meta: {
@@ -123,7 +124,7 @@ export const de: Content = {
           'Vergiss lästige Konfigurationen im Terminal und schütze deinen Computer auf einfache Weise.',
         media: media('firewall'),
         poster: poster('firewall'),
-        kind: 'video',
+        kind: 'image',
       },
       {
         title: 'Echtes globales Menü',
@@ -132,14 +133,6 @@ export const de: Content = {
         media: media('global-menu'),
         poster: poster('global-menu'),
         kind: 'video',
-      },
-      {
-        title: 'Pulsar VPN',
-        description:
-          'Greife mit 3 Klicks und einer E-Mail auf deinen Computer und andere Geräte zu, ohne seltsame Konfigurationen. Nutzt Tailscale.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png',
-        kind: 'image',
       },
       {
         title: 'DiskVault (Festplattenverschlüsselung)',
@@ -161,32 +154,32 @@ export const de: Content = {
         title: 'FlyDrop',
         description:
           'Sende Dateien und Text an Geräte in der Nähe. Ist eingebaut und kompatibel mit den LocalSend-Apps und mit Pulsar Phone.',
-        media: 'https://hosted.inled.es/cdn/flydrop.svg',
-        poster: 'https://hosted.inled.es/cdn/flydrop.svg',
+        media: media('flydrop'),
+        poster: poster('flydrop'),
         kind: 'image' as const,
       },
       {
         title: 'FlyPlay',
         description:
           'Sende Bildschirm und Audio an einen Chromecast oder an jeden Fernseher mit Android TV.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-flyplay.webm',
-        poster: '/assets/notable/flyplay.webp',
+        media: media('flyplay'),
+        poster: poster('flyplay'),
         kind: 'video' as const,
       },
       {
         title: 'Getönte Icons und Clear',
         description:
           'Wir sind beim neuesten Trend dabei, damit du ihn auf deinem PulsarOS genießen kannst.',
-        media: '/assets/notable/tinted-icons.webp',
-        poster: '/assets/notable/tinted-icons.webp',
+        media: media('tinted-icons'),
+        poster: poster('tinted-icons'),
         kind: 'image' as const,
       },
       {
         title: 'Sitzung wiederherstellen',
         description:
           'Starte den Computer neu oder schalte ihn ein, und jede App, jedes Fenster und jedes Dokument öffnet sich von selbst wieder. Du machst genau dort weiter, wo du aufgehört hast. Unterstützt auch den Ruhezustand auf Festplatte.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-session-restore-hibernacion-a-disco.png',
+        media: media('session-hibernation'),
+        poster: poster('session-hibernation'),
         kind: 'image' as const,
       },
       {
@@ -209,8 +202,8 @@ export const de: Content = {
         title: 'AppInstall',
         description:
           'Installiere jedes Paket (pkg, deb, aur, GNOME-Erweiterung, Pulsar Store), frage die KI nach der Sicherheit einer App und danach, welche App für dich die beste ist. Jetzt mit Pulsar UIKit gebaut.',
-        media: 'https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png',
-        poster: 'https://hosted.inled.es/cdn/appinstall-appstore-pulsar-uikit-2.0-pulsaros.png',
+        media: media('appinstall'),
+        poster: poster('appinstall'),
         kind: 'image' as const,
       },
       {
@@ -225,8 +218,8 @@ export const de: Content = {
         title: 'Tastatur-Umbelegung',
         description:
           'Bist du eher aus der Mac-Welt, oder möchtest du die Kurzbefehle von Linux und Windows behalten? Kein Problem: Ändere alle Mac-Kurzbefehle auf Linux und umgekehrt.',
-        media: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-keyboard-remap.png',
+        media: media('keyboard-remap'),
+        poster: poster('keyboard-remap'),
         kind: 'image' as const,
       },
     ],
@@ -510,7 +503,6 @@ export const de: Content = {
       'Hängst du bei der Installation fest? Hast du einen Vorschlag? Willst du nur Hallo sagen? <strong class="text-on-surface-default">Unsere Community ist freundlich und wir sind jeden Tag hier</strong>: Bei jeder Frage, die du hast, wird dir jemand antworten.',
     discordDesc: 'Der belebteste Ort',
     telegramDesc: 'Schnelle Fragen und Neuigkeiten.',
-    matrixDesc: 'Offen und leichtgewichtig, für die Neugierigen.',
     githubDesc: 'Wirf einen Blick darauf, wie alles gemacht ist.',
     auditBefore: 'Willst du es lieber selbst überprüfen?',
     auditLink: 'Prüfe den Code',

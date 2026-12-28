@@ -32,8 +32,8 @@
   {
     "title": "Liquid Glass",
     "description": "A translucent material design across the UI, now with two new types of Liquid Glass. Made by our contributor Angelo, an interface expert.",
-    "video": "/videos/liquid-glass.webm",
-    "poster": "/videos/liquid-glass.webp"
+    "video": "https://hosted.inled.es/cdn/pulsaros-2.0-widgets.webm",
+    "poster": "https://hosted.inled.es/cdn/pulsaros-2.0-widgets.webp"
   },
   {
     "title": "Isle",
@@ -44,26 +44,20 @@
   {
     "title": "Draw to Search and Shake to find",
     "description": "With Draw to Search you circle anything on the screen and search for it on Google, ask Sayri about it or copy the text with OCR. With Shake to find you shake the mouse and the cursor grows so you can find it. Say hello to the future.",
-    "video": "/videos/circle-to-search.webm",
-    "poster": "/videos/circle-to-search.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-circle-draw-shake-search.webm",
+    "poster": "/videos/circle-draw-shake-search.webp"
   },
   {
     "title": "PulsarOS Firewall",
     "description": "Forget about fighting with awkward terminal configurations, protect your computer in a simple way",
-    "video": "/videos/firewall.webm",
-    "poster": "/videos/firewall.webp"
+    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-firewall.png",
+    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-firewall.png"
   },
   {
     "title": "Real global menu",
     "description": "The option menus in the top bar are one of the best-known details of macOS but one of the least replicated. We offer them.",
     "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-global-menu.webm",
     "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-global-menu.webp"
-  },
-  {
-    "title": "Pulsar VPN",
-    "description": "Access your computer and other devices with 3 clicks and an email, with no strange configurations. It uses Tailscale.",
-    "video": "https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png",
-    "poster": "https://hosted.inled.es/cdn/pulsar-pulsaros-vpn-pulsarvpn-phone-2.0.png"
   },
   {
     "title": "DiskVault (disk encryption)",

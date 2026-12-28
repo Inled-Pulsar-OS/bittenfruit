@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getLocale } from '@/i18n/config';
+import { ASSETS } from '@/data/media';
 import { getContent } from '@/i18n';
 
 // Real lucide-static SVGs read at build time, in the same order as the translated items.
@@ -26,7 +27,7 @@ const t = getContent(locale);
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
     <img
-      src="https://hosted.inled.es/cdn/pulsar-phone-logo-pulsarphone.png"
+      src={ASSETS.phoneLogo}
       alt={t.phone.logoAlt}
       class="mx-auto mb-5 w-12 h-12 rounded-[12px] object-cover"
       width="48"

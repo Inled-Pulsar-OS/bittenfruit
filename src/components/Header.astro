@@ -2,6 +2,7 @@
 import { SITE_CONFIG } from '@/config/site';
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { ASSETS } from '@/data/media';
 import LanguageSelector from '@/components/LanguageSelector.astro';
 
 const locale = getLocale(Astro.url.pathname);
@@ -15,8 +16,8 @@ const t = getContent(locale);
 
     <!-- Left: Apple-Style Product Lockup -->
     <a href={locale === 'en' ? '/' : `/${locale}/`} aria-label={t.nav.home} class="flex items-center gap-2 group">
-      <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-light.svg" alt="PulsarOS" class="h-7 w-auto dark:hidden" />
-      <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-dark.svg" alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
+      <img src={ASSETS.logoLight} alt="PulsarOS" class="h-7 w-auto dark:hidden" />
+      <img src={ASSETS.logoDark} alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
     </a>
 
     <!-- Right: comunidad, idioma y descarga -->

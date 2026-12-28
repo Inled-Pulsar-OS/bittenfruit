@@ -7,6 +7,7 @@ import Footer from '@/components/Footer.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { LOCALES, LOCALE_TAGS, localizePath, getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { ASSETS } from '@/data/media';
 
 interface Props {
   title?: string;
@@ -28,8 +29,8 @@ const xDefault = hreflangOnly?.[0] ?? 'en';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
 // In dev the image is served by the local server (production does not have it until deploy).
-const ogImageUrl = new URL('/og/pulsar-os-2.0-widgets.jpg', import.meta.env.DEV ? Astro.url.origin : canonicalURL).href;
-const ogVideoUrl = 'https://hosted.inled.es/cdn/pulsaros-2.0-widgets.webm';
+const ogImageUrl = new URL(ASSETS.ogImage, import.meta.env.DEV ? Astro.url.origin : canonicalURL).href;
+const ogVideoUrl = ASSETS.ogVideo;
 const OG_LOCALES: Record<string, string> = { en: 'en_US', es: 'es_ES', it: 'it_IT', fr: 'fr_FR', de: 'de_DE' };
 const OG_ALT: Record<string, string> = {
   en: 'The Pulsar OS 2.0 desktop with widgets, notifications and liquid glass',

@@ -2,6 +2,7 @@
 import { SITE_CONFIG } from '@/config/site';
 import { getLocale, localizePath } from '@/i18n/config';
 import { getContent, fill } from '@/i18n';
+import { ASSETS } from '@/data/media';
 
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
@@ -41,8 +42,8 @@ const footnotesParagraphs = t.footer.footnotes;
     <!-- Section 2: Apple Breadcrumb Trail Bar -->
     <div class="py-2.5 border-b border-neutral-100 flex items-center gap-2 text-[12px]">
       <a href="https://os.inled.es" class="text-on-surface-default hover:text-primary transition-colors flex items-center font-medium">
-        <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-light.svg" alt="PulsarOS" class="h-7 w-auto dark:hidden" />
-        <img src="https://hosted.inled.es/cdn/pulsar-os-horizontal-B-dark.svg" alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
+        <img src={ASSETS.logoLight} alt="PulsarOS" class="h-7 w-auto dark:hidden" />
+        <img src={ASSETS.logoDark} alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
       </a>
       <span class="text-on-surface-muted/50">›</span>
       <span class="text-on-surface-default font-normal">{t.footer.editionLabel}</span>

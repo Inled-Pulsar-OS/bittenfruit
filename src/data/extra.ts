@@ -1,8 +1,10 @@
+import { media, poster } from './media';
+
 // Datos no textuales de las secciones MacBook y Marca. Los textos están en src/i18n/*.ts.
 
 export const macbookMedia = {
-  src: 'https://hosted.inled.es/cdn/pulsar-pulsaros-2.0-macbook-air-face-id.webm',
-  poster: '/assets/notable/macbook-face-login.webp',
+  src: media('macbook-face-login'),
+  poster: poster('macbook-face-login'),
 };
 
 export const brand = {
