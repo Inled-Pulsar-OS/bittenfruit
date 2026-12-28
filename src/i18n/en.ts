@@ -44,7 +44,7 @@ export const media = (slug: string) => FEATURE_MEDIA[slug] ?? '';
 
 export const en = {
   meta: {
-    title: 'PulsarOS Bitten Fruit: The macOS experience, without a Mac',
+    title: 'PulsarOS Bittenfruit: the macOS experience on Linux',
     description:
       'PulsarOS Bittenfruit reproduces the interface and experience of macOS with innovative features never seen on Linux. Free, open source and made by the community.',
   },

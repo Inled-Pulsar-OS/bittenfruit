@@ -2,7 +2,7 @@ import { media, poster, type Content } from './en';
 
 export const de: Content = {
   meta: {
-    title: 'PulsarOS Bitten Fruit: Das macOS-Erlebnis, ohne Mac',
+    title: 'PulsarOS Bittenfruit: das macOS-Erlebnis unter Linux',
     description:
       'PulsarOS Bittenfruit bildet die Oberfläche und das Erlebnis von macOS nach, mit innovativen Funktionen, die es unter Linux bisher nicht gab. Kostenlos, quelloffen und von der Community gemacht.',
   },
