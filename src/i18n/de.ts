@@ -283,6 +283,10 @@ export const de: Content = {
     ],
   },
 
+  video: {
+    aria: 'Pulsar OS 2.0 Video',
+    play: 'Pulsar OS 2.0 Video abspielen',
+  },
   fly: {
     aria: 'FlyDrop und FlyPlay',
     flydrop: {

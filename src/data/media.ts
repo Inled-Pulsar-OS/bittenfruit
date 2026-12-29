@@ -86,6 +86,9 @@ export const ASSETS = {
   ecosystemApps: hosted('pulsar-pulsaros-ecosystem-apps-2.0.png'),
   flydropLogo: hosted('flydrop.svg'),
   flyplayLogo: hosted('flyplay.svg'),
+  /** YouTube presentation video (id) and its local poster */
+  introVideoId: 'Gf3Q9v9xK6s',
+  introVideoPoster: '/videos/pulsaros-2.0-video.webp',
   phoneDemoPoster: '/assets/phone/demo-movil-en-pc.webp',
   /** Open Graph preview */
   ogImage: '/og/pulsar-os-2.0-widgets.jpg',
