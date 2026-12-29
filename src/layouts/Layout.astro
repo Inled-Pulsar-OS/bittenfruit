@@ -1,8 +1,6 @@
 ---
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
-import PulsarUpdateBanner from '@/components/PulsarUpdateBanner.astro';
-import VersionTwoPopup from '@/components/VersionTwoPopup.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { LOCALES, LOCALE_TAGS, localizePath, getLocale } from '@/i18n/config';
@@ -245,13 +243,10 @@ const faqSchema = {
 
 		<div id="main-root" class="min-h-screen flex flex-col justify-between">
 			<Header />
-			<PulsarUpdateBanner class="pt-14 z-50" />
 
 			<main id="main-content" class="flex-1">
 				<slot />
 			</main>
-
-			<VersionTwoPopup />
 
 			<Footer />
 		</div>
