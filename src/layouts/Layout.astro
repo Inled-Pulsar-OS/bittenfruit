@@ -1,16 +1,17 @@
 ---
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
-import PulsarUpdateBanner from '@/components/PulsarUpdateBanner.astro';
-import VersionTwoPopup from '@/components/VersionTwoPopup.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { LOCALES, LOCALE_TAGS, localizePath, getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { ASSETS } from '@/data/media';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Si se indica, solo se declaran estos idiomas como alternativas (páginas que no existen en todos). */
+  hreflangOnly?: Array<(typeof LOCALES)[number]>;
 }
 
 const locale = getLocale(Astro.url.pathname);
@@ -19,15 +20,31 @@ const t = getContent(locale);
 const {
   title = t.meta.title,
   description = t.meta.description,
+  hreflangOnly,
 } = Astro.props;
+const altLocales = hreflangOnly ?? LOCALES;
+const xDefault = hreflangOnly?.[0] ?? 'en';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
-const ogImageUrl = new URL('/assets/desktop.png', canonicalURL).href;
+// In dev the image is served by the local server (production does not have it until deploy).
+const ogImageUrl = new URL(ASSETS.ogImage, import.meta.env.DEV ? Astro.url.origin : canonicalURL).href;
+const ogVideoUrl = ASSETS.ogVideo;
+const OG_LOCALES: Record<string, string> = { en: 'en_US', es: 'es_ES', it: 'it_IT', fr: 'fr_FR', de: 'de_DE' };
+const OG_ALT: Record<string, string> = {
+  en: 'The Pulsar OS 2.0 desktop with widgets, notifications and liquid glass',
+  es: 'El escritorio de Pulsar OS 2.0 con widgets, notificaciones y cristal líquido',
+  fr: 'Le bureau de Pulsar OS 2.0 avec widgets, notifications et verre liquide',
+  it: 'Il desktop di Pulsar OS 2.0 con widget, notifiche e vetro liquido',
+  de: 'Der Pulsar-OS-2.0-Desktop mit Widgets, Mitteilungen und Liquid Glass',
+};
 
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": title,
+  "name": "PulsarOS Bittenfruit",
+  "url": canonicalURL.href,
+  "image": ogImageUrl,
+  "publisher": { "@id": "https://os.inled.es/#org" },
   "operatingSystem": "Linux",
   "applicationCategory": "Desktop Environment / Operating System",
   "description": description,
@@ -41,6 +58,28 @@ const softwareSchema = {
   "downloadUrl": SITE_CONFIG.downloadsUrl,
   "license": "https://license.inled.es",
   "sameAs": [SITE_CONFIG.githubUrl]
+};
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://os.inled.es/#org",
+      "name": "Pulsar OS",
+      "url": "https://os.inled.es",
+      "logo": new URL('/favicon.png', canonicalURL).href,
+      "sameAs": [SITE_CONFIG.githubUrl, "https://link.inled.es/discord", "https://link.inled.es/telegram"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bittenfruit.inled.es/#website",
+      "url": "https://bittenfruit.inled.es/",
+      "name": "PulsarOS Bittenfruit",
+      "inLanguage": LOCALES.map((l) => LOCALE_TAGS[l]),
+      "publisher": { "@id": "https://os.inled.es/#org" }
+    }
+  ]
 };
 
 const faqSchema = {
@@ -62,20 +101,26 @@ const faqSchema = {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+		<link rel="preconnect" href="https://hosted.inled.es" crossorigin />
+		<link rel="preload" href="/fonts/openrunde/OpenRunde-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
+		<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /></noscript>
 		<link rel="canonical" href={canonicalURL} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
 		<meta name="theme-color" content="#ffffff" />
 
 		<!-- Language alternates -->
-		{LOCALES.map((item) => (
+		{altLocales.map((item) => (
 			<link rel="alternate" hreflang={LOCALE_TAGS[item]} href={new URL(localizePath(Astro.url.pathname, item), canonicalURL).href} />
 		))}
-		<link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, 'en'), canonicalURL).href} />
+		<link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, xDefault), canonicalURL).href} />
 
 		<!-- Pick the visitor's language on first visit: saved choice, then browser, then IP -->
 		<script is:inline>
@@ -166,16 +211,28 @@ const faqSchema = {
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={ogImageUrl} />
-		<meta property="og:locale" content={LOCALE_TAGS[locale]} />
+		<meta property="og:locale" content={OG_LOCALES[locale]} />
+		{LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={OG_LOCALES[l]} />)}
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={OG_ALT[locale]} />
+		<meta property="og:video" content={ogVideoUrl} />
+		<meta property="og:video:secure_url" content={ogVideoUrl} />
+		<meta property="og:video:type" content="video/webm" />
+		<meta property="og:video:width" content="1280" />
+		<meta property="og:video:height" content="720" />
 
 		<!-- Twitter Card Meta Tags -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={OG_ALT[locale]} />
 
 		<!-- Structured Data (JSON-LD) -->
 		<script type="application/ld+json" is:inline set:html={JSON.stringify(softwareSchema)} />
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(orgSchema)} />
 		<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
 
 		<title>{title}</title>
@@ -188,13 +245,10 @@ const faqSchema = {
 
 		<div id="main-root" class="min-h-screen flex flex-col justify-between">
 			<Header />
-			<PulsarUpdateBanner class="pt-14 z-50" />
 
 			<main id="main-content" class="flex-1">
 				<slot />
 			</main>
-
-			<VersionTwoPopup />
 
 			<Footer />
 		</div>
@@ -243,5 +297,6 @@ const faqSchema = {
 				initSmoothAnchors();
 			}
 		</script>
+		<script defer src="https://stats.inled.es/n.js" data-k="st_dd4129be73e37382887d02ba"></script>
 	</body>
 </html>

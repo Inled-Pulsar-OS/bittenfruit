@@ -1,10 +1,11 @@
+import { media, poster } from '../data/media.ts';
 import type { Content } from './en';
 
 export const fr: Content = {
   meta: {
-    title: 'PulsarOS Bitten Fruit — L’expérience macOS, sans Mac',
+    title: 'PulsarOS Bittenfruit : l’expérience macOS sous Linux',
     description:
-      'PulsarOS Bittenfruit reproduit l’interface et l’expérience de macOS avec des fonctions inédites sous Linux. Gratuit, open source et fait par la communauté.',
+      'PulsarOS Bittenfruit reproduit l’interface et l’expérience de macOS, avec des fonctions innovantes jamais vues sous Linux. Gratuit, open source et fait par la communauté.',
   },
 
   a11y: {
@@ -20,7 +21,7 @@ export const fr: Content = {
     features: 'Fonctionnalités',
     editions: 'Éditions',
     faq: 'Questions',
-    appStore: 'App Store',
+    appStore: 'Pulsar Store',
     help: 'Aide',
     bug: 'Signaler un bug',
     rss: 'RSS',
@@ -35,15 +36,18 @@ export const fr: Content = {
       'Sans réinventer la roue',
       'Fondé sur les besoins réels des utilisateurs',
       'Pas un énième GNOME/KDE avec un thème par-dessus',
-      'Sans AI slop ni haine — l’IA comme un outil',
-      'Avec un véritable écosystème, du mobile à Windows',
+      'Sans AI slop ni haine : l’IA comme aide',
+      'Avec un vrai écosystème, du mobile à Windows',
       'Avec le support direct des développeurs',
     ],
-    comingSoon: 'Bientôt disponible',
+    download: 'Télécharger',
+    announce: 'Nous l’avions promis avant 2027, et aujourd’hui, 29 décembre, <strong>nous présentons Pulsar OS 2.0</strong>.',
+    announceNote: '(Preview, parce que j’ai oublié de changer le nom.)',
     discord: 'Rejoindre Discord',
     madeBy: 'Fait par la communauté',
     trust: '+1 000 personnes font confiance à PulsarOS',
     trustSource: '(données SourceForge)',
+    featuredOn: 'Présenté sur',
     avatarSuffix: 'avatar',
   },
 
@@ -51,442 +55,491 @@ export const fr: Content = {
     aria: 'Fonctionnalités de Pulsar OS',
     heading: 'Pulsar OS peut faire plus que les autres systèmes !',
     subheading:
-      'Découvrez les fonctions qui font de Bitten Fruit la véritable expérience macOS sous Linux.',
+      'Pulsar OS 2.0 est le meilleur clone de macOS à ce jour.',
     items: [
       {
-        title: 'Touch ID et Face ID',
-        description: 'Touch ID et Face ID, avec protection contre l’usurpation d’identité',
-        media: '/videos/touch-face-id.webm',
-        poster: '/videos/touch-face-id.webp',
+        title: 'Nos propres applis',
+        description:
+          'Files (notre Finder™), Player, Réglages Système, Moniteur Système et d’autres ne sont plus des applis GNOME. Ce sont les nôtres, conçues pour reproduire celles de macOS, et plus faciles à maintenir. Elles n’utilisent pas GTK, mais Pulsar UIKit, avec lequel tout le monde peut créer des applis. La boutique d’applis l’utilise aussi. Elles ont été faites avec soin et passion, et testées comme daily drivers pendant des mois pour vous offrir la meilleure qualité.',
+        media: media('own-apps'),
+        poster: poster('own-apps'),
+        kind: 'video' as const,
+      },
+      {
+        title: 'Widgets',
+        description:
+          'Des widgets sur le bureau et dans le centre de notifications, et vous pouvez créer les vôtres grâce à WidgetKit de PulsarOS',
+        media: media('widgets'),
+        poster: poster('widgets'),
+        kind: 'video' as const,
+      },
+      {
+        title: 'Centre de contrôle et Centre de notifications',
+        description:
+          'Un nouveau Centre de contrôle et un nouveau Centre de notifications qui ressemblent à ceux de macOS, et sont même plus beaux. Vous pouvez épingler des réglages du Centre de contrôle comme raccourcis dans la barre du haut.',
+        media: media('control-center'),
+        poster: poster('control-center'),
+        kind: 'video' as const,
+      },
+      {
+        title: 'Face Login & Touch Login',
+        description: 'Connectez-vous et déverrouillez avec votre empreinte ou votre visage, comme avec Touch ID™ et Face ID™ sur un Mac. Prend en charge les caméras normales ou infrarouges, pour un niveau de sécurité supérieur.',
+        media: media('touch-face-id'),
+        poster: poster('touch-face-id'),
         kind: 'video',
       },
       {
         title: 'Fonds d’écran animés (Live)',
         description:
-          'Fonds d’écran animés sur le bureau et sur l’écran de connexion. La compatibilité avec l’écran verrouillé arrive.',
-        media: '/videos/live-wallpaper.webm',
-        poster: '/videos/live-wallpaper.webp',
-        kind: 'video',
+          'Des fonds d’écran animés sur l’écran de verrouillage et sur votre bureau, profitez des meilleurs.',
+        media: media('live-wallpaper'),
+        poster: poster('live-wallpaper'),
+        kind: 'video' as const,
       },
       {
         title: 'Liquid Glass',
         description:
-          'Un superbe design de matière translucide qui traverse toute l’interface. Profondeur, lumière et raffinement sur chaque surface. Créé par notre collaborateur Angelo, expert en UI.',
-        media: '/videos/liquid-glass.webm',
-        poster: '/videos/liquid-glass.webp',
-        kind: 'video',
+          'Un design de matière translucide sur toute l’interface, avec désormais deux nouveaux types de Liquid Glass. Créé par notre collaborateur Angelo, expert en interfaces.',
+        media: media('liquid-glass'),
+        poster: poster('liquid-glass'),
+        kind: 'video' as const,
       },
       {
-        title: 'Notch',
+        title: 'Isle',
         description:
-          'Ce que vous avez toujours voulu du notch de macOS, et pour quoi il fallait installer mille extensions : désormais tout-en-un.',
-        media: '/videos/notch.webm',
-        poster: '/videos/notch.webp',
-        kind: 'video',
+          'Une île interactive dans la barre du haut, dans la lignée de la Dynamic Island™, qui réunit au même endroit ce qui exigeait avant d’installer mille plugins, et vous donnera d’un coup d’œil les informations les plus importantes.',
+        media: media('notch'),
+        poster: poster('notch'),
+        kind: 'video' as const,
       },
       {
-        title: 'Encercler pour rechercher',
+        title: 'Draw to Search et Shake to find',
         description:
-          'Secouez le curseur, encerclez n’importe quoi à l’écran et cherchez-le sur Google, demandez à Sayri ou copiez le texte par OCR.',
-        media: '/videos/circle-to-search.webm',
-        poster: '/videos/circle-to-search.webp',
+          'Avec Draw to Search, vous entourez n’importe quoi à l’écran et vous le cherchez sur Google, vous posez la question à Sayri ou vous copiez le texte par OCR. Avec Shake to find, vous secouez la souris et le curseur grossit pour le retrouver. Dites bonjour au futur.',
+        media: media('circle-to-search'),
+        poster: poster('circle-to-search'),
         kind: 'video',
       },
       {
         title: 'Pare-feu de PulsarOS',
         description:
-          'PulsarOS inclut UFW par défaut avec notre interface de pare-feu unique, vraiment simple à configurer. Quand une appli veut écouter sur un port, Pulsar vous demande : plus besoin de vous battre avec la configuration.',
-        media: '/videos/firewall.webm',
-        poster: '/videos/firewall.webp',
-        kind: 'video',
+          'Oubliez les configurations pénibles dans le terminal, protégez votre ordinateur simplement',
+        media: media('firewall'),
+        poster: poster('firewall'),
+        kind: 'image',
       },
       {
         title: 'Vrai menu global',
         description:
-          'Aucune distro Linux ne l’a sous GNOME. Une véritable barre de menus globale en haut de l’écran, comme sur macOS, pour toutes les applis.',
-        media: '/videos/global-menu.webm',
-        poster: '/videos/global-menu.webp',
+          'Les menus d’options de la barre du haut, l’un des détails les plus connus de macOS mais l’un des moins reproduits : nous l’offrons.',
+        media: media('global-menu'),
+        poster: poster('global-menu'),
         kind: 'video',
       },
       {
-        title: 'Pulsar VPN',
-        description:
-          'Oubliez le casse-tête Wireguard : Pulsar OS inclut une interface simple pour Tailscale. Connectez-vous, c’est prêt.',
-        media: 'https://hosted.inled.es/cdn/pulsar-vpn-static-pulsar-demos.png',
-        poster: 'https://hosted.inled.es/cdn/pulsar-vpn-static-pulsar-demos.png',
-        kind: 'image',
-      },
-      {
-        title: 'Pulsar Windows',
-        description:
-          'Des applis Windows comme des applis natives sur le bureau. En dessous, elles tournent dans un Windows. Pas besoin d’activer Windows pour l’utiliser.',
-        media: '/videos/pulsar-windows.webm',
-        poster: '/videos/pulsar-windows.webp',
-        kind: 'video',
-      },
-      {
-        title: 'FileVault (chiffrement)',
+        title: 'DiskVault (chiffrement du disque)',
         description:
           'Chiffrez votre disque et protégez vos données : si on vous vole l’ordinateur, on ne repartira pas avec le plus important, son contenu.',
-        media: '/videos/encryption.webm',
-        poster: '/videos/encryption.webp',
+        media: media('encryption'),
+        poster: poster('encryption'),
         kind: 'video',
       },
       {
-        title: 'Le meilleur Spotlight',
+        title: 'Search Hub',
         description:
-          'Dites adieu à la laideur crasse du Spotlight de macOS 27. Celui de PulsarOS fait bien plus que celui de macOS.',
-        media: '/videos/spotlight.webm',
-        poster: '/videos/spotlight.webp',
+          'Si Spotlight™ vous manque, voici Search Hub : applis, fichiers et réglages depuis un seul endroit. Il retrouve aussi les choses par le nom qu’elles avaient sous macOS.',
+        media: media('spotlight'),
+        poster: poster('spotlight'),
         kind: 'video',
+      },
+      {
+        title: 'FlyDrop',
+        description:
+          'Envoyez des fichiers et du texte aux appareils proches. Intégré, et compatible avec les applis LocalSend et avec Pulsar Phone.',
+        media: media('flydrop'),
+        poster: poster('flydrop'),
+        kind: 'image' as const,
+      },
+      {
+        title: 'FlyPlay',
+        description:
+          'Envoyez l’écran et le son vers un Chromecast ou n’importe quelle télé sous Android TV.',
+        media: media('flyplay'),
+        poster: poster('flyplay'),
+        kind: 'video' as const,
+      },
+      {
+        title: 'Icônes teintées et Clear',
+        description:
+          'Nous suivons la toute dernière tendance, pour que vous en profitiez sur votre PulsarOS',
+        media: media('tinted-icons'),
+        poster: poster('tinted-icons'),
+        kind: 'image' as const,
       },
       {
         title: 'Restauration de session',
         description:
-          'Redémarrez ou allumez, et chaque appli, fenêtre et document se rouvre tout seul. Vous reprenez exactement là où vous en étiez. Aucune distro Linux ne fait ça.',
-        media: '/videos/session-restore.webm',
-        poster: '/videos/session-restore.webp',
-        kind: 'video',
+          'Redémarrez ou allumez l’ordinateur, et chaque appli, fenêtre et document se rouvre tout seul. Vous reprenez exactement là où vous en étiez. Prend aussi en charge l’hibernation sur disque.',
+        media: media('session-hibernation'),
+        poster: poster('session-hibernation'),
+        kind: 'image' as const,
       },
       {
         title: 'Assistant IA Sayri',
         description:
           'L’alternative sûre, moins chère et fonctionnelle à Openclaw ! Essayez-la dès maintenant.',
-        media: '/videos/sayri.webm',
-        poster: '/videos/sayri.webp',
+        media: media('sayri'),
+        poster: poster('sayri'),
         kind: 'video',
       },
       {
         title: 'Gestion des fenêtres',
         description:
-          'Affichage divisé, gestes Mission Control, plein écran dans des espaces de travail dynamiques et ajustement fluide des fenêtres pour les utilisateurs avancés.',
-        media: '/videos/window-mode.webm',
-        poster: '/videos/window-mode.webp',
+          'Affichage divisé, gestes façon Mission Control™, plein écran dans des espaces de travail dynamiques et ajustement fluide des fenêtres pour les utilisateurs avancés.',
+        media: media('window-mode'),
+        poster: poster('window-mode'),
         kind: 'video',
       },
       {
-        title: 'Finder, reconstruit',
+        title: 'AppInstall',
         description:
-          'Le gestionnaire de fichiers que vous connaissez : navigation façon Mac, aperçus, étiquettes et Google Drive, Dropbox, OneDrive, Nextcloud et plus de 50 services cloud, là où sont vos fichiers.',
-        media: '/videos/nautilus-providers.webm',
-        poster: '/videos/nautilus-providers.webp',
-        kind: 'video',
+          'Installez n’importe quel paquet (pkg, deb, aur, extension GNOME, Pulsar Store), demandez à l’IA si une appli est sûre et quelle est la meilleure appli pour vous. Désormais fait avec Pulsar UIKit.',
+        media: media('appinstall'),
+        poster: poster('appinstall'),
+        kind: 'image' as const,
       },
       {
-        title: 'App Store',
+        title: 'Flashback Machine',
         description:
-          'Installez n’importe quel paquet (pkg, deb, aur, extension GNOME, Pulsar Store), demandez à l’IA si une appli est sûre et laquelle est la meilleure pour vous.',
-        media: '/videos/app-store.webm',
-        poster: '/videos/app-store.webp',
-        kind: 'video',
-      },
-      {
-        title: 'Time Machine',
-        description:
-          'Des sauvegardes de tout votre système, stockées où vous voulez : un serveur réseau, l’un des 50 services cloud ou une clé USB. Si votre ordinateur casse, remettez tout en place.',
-        media: '/videos/time-machine.webm',
-        poster: '/videos/time-machine.webp',
-        kind: 'video',
-      },
-      {
-        title: 'Récupération intégrée',
-        description:
-          'La seule distribution Linux avec un système de récupération isolé, conçu pour les cas les plus extrêmes, pour récupérer votre ordinateur, vos données et votre système sans perdre de fichiers.',
-        media: '/videos/recovery.webm',
-        poster: '/videos/recovery.webp',
+          'Quand vous mettez à jour l’ordinateur, vous n’aurez plus jamais d’erreur : voici la Flashback Machine, qui vous permettra de remettre l’ordinateur dans un état de fonctionnement, même dans les situations les plus difficiles',
+        media: media('time-machine'),
+        poster: poster('time-machine'),
         kind: 'video',
       },
       {
         title: 'Remappage du clavier',
         description:
-          'Plutôt univers Mac ou vous préférez garder les raccourcis Linux et Windows ? Aucun problème : passez tous les raccourcis de Mac à Linux, et inversement.',
-        media: '/videos/remap-live-wallpaper.webm',
-        poster: '/videos/remap-live-wallpaper.webp',
-        kind: 'video',
+          'Vous êtes plutôt de l’univers Mac ou préférez garder les raccourcis de Linux et de Windows ? Pas de problème : changez tous les raccourcis de Mac vers Linux, et inversement.',
+        media: media('keyboard-remap'),
+        poster: poster('keyboard-remap'),
+        kind: 'image' as const,
       },
     ],
   },
-
   phone: {
     aria: 'Pulsar Phone',
-    logoAlt: 'Logo Pulsar Phone',
+    logoAlt: 'Logo de Pulsar Phone',
     eyebrow: 'Pulsar Phone',
-    title: 'Faites plus que l’écosystème Apple… sans Apple !',
-    body:
-      'L’appli qui peut tout faire. Envoyez des fichiers du mobile au PC et inversement, montez le système de fichiers de votre PC sur le mobile, utilisez le terminal du PC depuis le mobile, partagez presse-papiers et notifications, voyez et partagez des écrans, contrôlez les applis du PC comme si c’étaient des applis mobiles, synchronisez par QR, VPN sur le mobile en un clic et exécutez les applis du mobile nativement sur votre PC. Bref, tout-en-un, et sans rien payer.',
+    title: 'Votre mobile et votre PC, ensemble',
+    body: 'Pulsar Phone est une appli Android pour Pulsar OS. Sans câbles et sans comptes.',
     items: [
+      { title: 'Voir votre PC', description: 'Les écrans de votre PC sur le mobile, avec le son.' },
+      { title: 'Le mobile sur votre PC', description: 'L’écran du mobile sur le bureau, contrôlé à la souris et au clavier.' },
+      { title: 'Terminal complet', description: 'Un vrai shell avec des touches spéciales.' },
+      { title: 'Presse-papiers et FlyDrop', description: 'Presse-papiers partagé, et fichiers, texte et liens dans les deux sens.' },
+      { title: 'Pavé tactile à distance', description: 'Le mobile comme trackpad et clavier du PC.' },
+      { title: 'Notifications', description: 'Les notifications du mobile sur le bureau de Pulsar OS.' },
+    ],
+    more: 'Toutes les fonctions et le téléchargement',
+    moreUrl: 'https://pulsarphone.inled.es/',
+    moreAria: 'Voir toutes les fonctions de Pulsar Phone sur pulsarphone.inled.es',
+  },
+
+  compat: {
+    aria: 'Compatibilité',
+    title: 'Compatibilité',
+    lead: 'Des applis d’autres systèmes, qui s’exécutent ici.',
+    ecosystemAlt: 'Logos de macOS, Windows, Android et Linux',
+    reimsAlt: 'Logo de reims vGPU',
+    windowsLogoAlt: 'Logo de Pulsar Windows',
+    phoneLogoAlt: 'Logo de Pulsar Phone',
+    cards: [
       {
-        title: 'Transférer des fichiers',
-        description:
-          'Envoyez des fichiers du mobile au PC et inversement, sans câble ni logiciel compliqué.',
+        id: 'macos-apps',
+        title: 'Applis macOS',
+        body: 'Téléchargez des fichiers .dmg depuis Seafari et installez-les, en exécutant les applications comme si elles étaient natives. Elle utilise une technologie en phase de test, qui est externe à nous et n’est pas distribuée depuis nos dépôts.',
+        demoAria: 'Démo des applis macOS',
       },
       {
-        title: 'Système de fichiers du PC',
-        description:
-          'Montez le système de fichiers de votre PC sur le mobile et accédez directement à tous vos fichiers.',
+        id: 'windows',
+        title: 'Applis et système Windows',
+        body: 'Un vrai Windows tourne en dessous, sans émulation et avec une compatibilité de 100 %. Ses applis apparaissent dans la liste des applications comme des applis natives. Basé sur WinBoat.',
+        demoAria: 'Démo de Pulsar Windows',
       },
       {
-        title: 'Accès au terminal',
-        description:
-          'Utilisez le terminal de votre PC depuis le mobile, exécutez des commandes où et quand vous voulez.',
+        id: 'macos-full',
+        title: 'Système macOS complet',
+        body: 'OS VM : une machine virtuelle macOS complète avec accélération graphique, avec notre interface pour le projet reims vGPU.',
+        demoAria: 'Démo de macOS complet',
       },
       {
-        title: 'Presse-papiers et notifications',
-        description:
-          'Partagez le presse-papiers et les notifications entre le mobile et le PC sans effort.',
-      },
-      {
-        title: 'Contrôle d’écran',
-        description:
-          'Voyez et partagez des écrans, contrôlez les applis du PC comme des applis mobiles, en un clic.',
+        id: 'phone-apps',
+        title: 'Applis du mobile',
+        body: 'Affichez les applis de votre mobile sur le PC avec Pulsar Phone.',
+        imageAlt: 'Pulsar Phone affichant une appli du mobile sur le PC',
+        link: 'En savoir plus',
+        linkUrl: 'https://pulsarphone.inled.es/',
       },
     ],
   },
 
-  windows: {
-    aria: 'Pulsar Windows',
-    logoAlt: 'Logo Pulsar Windows',
-    eyebrow: 'Pulsar Windows',
-    title: 'Exécutez les applis Windows comme des natives, sans émulation',
-    body:
-      'Lancez un vrai système Windows en un clic tout en continuant à utiliser les applis Windows dans Pulsar OS : elles tournent dans Windows, mais apparaissent dans Pulsar OS comme des natives, sans prise de tête. Vous pouvez aussi utiliser Tiny11, un Windows 11 open source (le script de compilation de l’ISO est ouvert) qui consomme moins de ressources.',
-    demoAria: 'Démo de Pulsar Windows',
+  video: {
+    aria: 'Vidéo de Pulsar OS 2.0',
+    play: 'Lire la vidéo de Pulsar OS 2.0',
+  },
+  fly: {
+    aria: 'FlyDrop et FlyPlay',
+    flydrop: {
+      logoAlt: 'Logo de FlyDrop',
+      title: 'FlyDrop',
+      body: 'Envoyez des fichiers et du texte aux appareils proches, comme AirDrop™. Intégré à Pulsar OS et basé sur le protocole de LocalSend, il est donc compatible avec les applis LocalSend et avec Pulsar Phone.',
+      demoAria: 'Vidéo de démo de FlyDrop',
+      demoPlay: 'Lire la démo de FlyDrop',
+      demoUrl: 'https://www.youtube-nocookie.com/embed/mH22wdb2IOQ?autoplay=1',
+    },
+    flyplay: {
+      logoAlt: 'Logo de FlyPlay',
+      title: 'FlyPlay',
+      body: 'Comme AirPlay™ : envoyez votre écran et le son vers un Chromecast ou n’importe quelle télé sous Android TV, en utilisant le protocole Chromecast.',
+      soon: 'Vidéo de démo bientôt disponible',
+    },
   },
 
-  benefits: {
-    aria: 'Pourquoi Pulsar OS',
-    heading: 'Et bien plus encore.',
-    items: [
-      {
-        title: 'De mieux en mieux',
-        description:
-          'Grâce à notre incroyable communauté, nous sommes nombreuses et nombreux à être attentifs à des choses différentes : nous pouvons donc repérer ce qui doit être amélioré et le mettre en place pour que vous profitiez du confort.',
-      },
-      {
-        title: 'Fait pour durer.',
-        description:
-          'Sans obsolescence. Votre PC recevra des mises à jour jusqu’à ce qu’il ne puisse plus fonctionner.',
-      },
-      {
-        title: 'Entièrement gratuit.',
-        description:
-          'Sans licence, sans abonnement, sans compte. Téléchargez, installez, utilisez. Ça ne coûte rien, aujourd’hui et toujours.',
-      },
-      {
-        title: 'La première distro auditable de bout en bout',
-        description:
-          'Tout est traité dans un système appelé GitHub Actions, dont vous pouvez consulter la configuration. L’ISO y est générée, pas sur nos ordinateurs : nous sommes donc la première distro auditable de bout en bout.',
-      },
-      {
-        title: 'Une nouvelle vie pour votre vieux Mac ou PC',
-        description:
-          'Ce Mac qui prend la poussière dans un tiroir peut se sentir neuf : le même confort, les mêmes repères, des années d’utilisation en plus.',
-      },
-      {
-        title: 'Gratuit et confortable.',
-        description:
-          'Sortez de l’écosystème Apple sans rien perdre du confort. Tout est là où vous l’attendez, exactement comme vous le connaissez.',
-      },
-    ],
-  },
-
-  cloud: {
-    badge: 'Intégration à Finder',
-    title: 'Compatibilité native avec 55 services cloud',
+  community20: {
+    aria: 'Progression de Pulsar OS 2.0',
+    eyebrow: 'Pulsar OS 2.0',
+    title: 'Progression de la 2.0',
     subtitle:
-      'Accédez à OneDrive, Google Drive, iCloud, Dropbox, Nextcloud et Proton Drive directement dans Finder, sans latence de synchronisation.',
-    more: '+ 47 autres via Rclone',
+      'Captures et clips que les contributeurs publient sur Discord pendant qu’ils travaillent. Ils peuvent ne pas refléter l’état de la version publiée.',
+    cta: 'En voir plus sur 2.inled.es',
+    ctaUrl: 'https://2.inled.es/',
+    prev: 'Précédent',
+    next: 'Suivant',
+    slide: 'Diapositive {n} sur {total}',
+    by: 'Partagé par {name}',
+  },
+
+
+
+  macbook: {
+    aria: 'Du vieux MacBook au PC haut de gamme',
+    title: 'De votre vieux MacBook à votre nouveau PC haut de gamme',
+    lead: 'Pulsar OS est testé sur des machines vieilles de dix ans et sur des portables actuels. Ces chiffres viennent d’un cas précis, ce n’est pas une promesse générale.',
+    deviceTitle: 'Notre MacBook Air de 2014',
+    deviceSpecs: 'Core i7-4650U · 8 Go de RAM · graphiques HD 5000',
+    videoTitle: 'Face login en fonctionnement sur un MacBook Air de 2014',
+    videoText: 'La caméra FaceTime HD, avec un pilote libre, sert à se connecter avec votre visage.',
+    measuredNote: 'Mesuré sur notre MacBook Air de 2014. Ne l’extrapolez pas à d’autres machines.',
+    stats: [
+      { value: '2-3 %', label: 'de CPU au repos', text: 'après optimisation' },
+      { value: '24 s → 15-17 s', label: 'de CPU au démarrage du bureau', text: 'avant 24 s' },
+      { value: '1,4 s', label: 'pour sortir de veille', text: 'avant 31 s, à cause d’une boucle du firmware ACPI' },
+      { value: '1.x → 2.0', label: 'mise à jour testée ici', text: '7 problèmes corrigés' },
+      { value: 'FaceTime HD', label: 'et Face login', text: 'caméra avec pilote libre' },
+      { value: 'Wi-Fi Broadcom', label: 'sans chercher de pilotes', text: 'assistant Pilotes dans les Réglages' },
+    ],
+    flagshipTitle: 'Et sur un portable moderne',
+    flagshipText: 'Le même système fonctionne sur un portable moderne à très haute résolution avec deux écrans, avec Liquid Glass en mode Vivid.',
+    extras: [
+      { title: 'Fait pour durer.', text: 'Sans obsolescence. Votre PC recevra des mises à jour jusqu’à ce qu’il ne puisse plus fonctionner.' },
+      { title: 'Entièrement gratuit.', text: 'Sans licences, sans abonnements, sans comptes. Ça ne coûte rien, aujourd’hui et toujours.' },
+      { title: 'Vérifiable de bout en bout.', text: 'L’ISO est générée sur GitHub Actions, avec une configuration que vous pouvez consulter.' },
+    ],
+  },
+
+  brandPage: {
+    metaTitle: 'Identité de marque | Pulsar OS',
+    description: 'Logo, typographie et couleur de Pulsar OS, avec les fichiers du kit à télécharger.',
+    eyebrow: 'Marque',
+    title: 'Identité de marque',
+    lead: 'Comment Pulsar OS se présente et s’écrit : logo, typographie et couleur d’accent, avec les fichiers à télécharger.',
+    logoTitle: 'Logo',
+    logoLightAlt: 'Logo horizontal de Pulsar OS pour fonds clairs',
+    logoDarkAlt: 'Logo horizontal de Pulsar OS pour fonds sombres',
+    logoNote: 'Deux sphères et le nom en Open Runde. Utilisez la version claire sur les fonds clairs et la sombre sur les fonds sombres.',
+    markTitle: 'Symbole et versions monochromes',
+    markColor: 'En couleur',
+    markBlack: 'Noir',
+    markWhite: 'Blanc',
+    markBlue: 'Bleu',
+    typeTitle: 'Typographie',
+    typeRundeText: 'Titres et mises en avant, et l’horloge du système. Semibold et Bold. Licence SIL OFL.',
+    typeInterText: 'Texte, listes, menus, boutons et étiquettes. Regular et Medium. Licence SIL OFL.',
+    colorTitle: 'Couleur d’accent',
+    colorName: 'Bleu',
+    colorSampleButton: 'Bouton principal',
+    colorSampleLink: 'Lien mis en avant',
+    colorContrast: 'Texte blanc sur ce bleu : contraste 4,7:1.',
+    usageTitle: 'Usage de base',
+    spaceTitle: 'Espace et taille',
+    space: [
+      'Laissez autour du logo une marge libre égale au diamètre de la petite sphère.',
+      'Taille minimale du logo horizontal : 24 px de hauteur à l’écran. En dessous, utilisez uniquement le symbole.',
+      'Taille minimale du symbole : 16 px.',
+    ],
+    dontTitle: 'À ne pas faire',
+    dont: [
+      'Le déformer, le faire pivoter ou séparer les sphères.',
+      'Changer ses couleurs ou lui ajouter des ombres, des contours ou des reflets.',
+      'Réécrire le nom avec une autre typographie.',
+      'Le placer sur des photos très chargées en détails.',
+    ],
+    downloadsTitle: 'Téléchargements',
+    downloads: [
+      'Logo horizontal, fond clair',
+      'Logo horizontal, fond sombre',
+      'Symbole en couleur',
+      'Symbole monochrome noir',
+      'Symbole monochrome blanc',
+      'Symbole monochrome bleu',
+    ],
   },
 
   editions: {
-    aria: 'Éditions disponibles, gestionnaires d’amorçage et téléchargements',
-    title: 'Choisissez votre édition',
-    subtitle:
-      'Bitten Fruit existe en deux éditions de base, Debian et Arch. Toutes deux incluent deux variantes d’amorçage : GRUB et rEFInd. rEFInd est la plus proche de l’expérience Mac et la plus agréable à utiliser.',
+    aria: 'Éditions et téléchargement',
+    title: 'Installez et téléchargez',
+    subtitle: 'Arch est l’édition sur laquelle nous nous concentrons le plus. Debian est plus stable.',
     cards: [
       {
-        name: 'Édition Debian',
-        headline: 'Une base solide et simple.',
-        description:
-          'Parfaite pour les vieux ordinateurs ou pour qui privilégie la stabilité avant tout. Inclut GRUB et rEFInd ; la variante rEFInd ressemble bien plus à un Mac et est plus agréable.',
-        badge: 'Noyau stable',
-        bootVariants: ['GRUB (appareils BIOS)', 'rEFInd (appareils UEFI)'],
-      },
-      {
         name: 'Édition Arch',
-        headline: 'Toujours à jour.',
-        description:
-          'Les pilotes et paquets les plus récents. Le choix pour le matériel moderne. Inclut GRUB et rEFInd ; la variante rEFInd ressemble bien plus à un Mac et est plus agréable.',
-        badge: 'Noyau continu',
-        bootVariants: ['GRUB (appareils BIOS)', 'rEFInd (appareils UEFI)'],
+        headline: 'Notre recommandation.',
+        description: 'L’édition sur laquelle nous nous concentrons le plus.',
+        badge: 'Recommandée',
+        bootVariants: ['rEFInd', 'GRUB'],
+      },
+      {
+        name: 'Édition Debian',
+        headline: 'La plus stable.',
+        description: 'Une base plus stable.',
+        badge: 'Stable',
+        bootVariants: ['rEFInd', 'GRUB'],
       },
     ],
-    bootTitle: 'Quelle variante d’amorçage me faut-il ?',
-    bootLeadHtml:
-      'Les éditions GRUB <strong>ne fonctionnent que sur les ordinateurs à BIOS</strong>. Si votre ordinateur utilise l’UEFI, prenez la version rEFInd.',
-    explainers: [
-      {
-        title: 'Qu’est-ce qu’un processeur 64 bits (AMD64) ?',
-        body:
-          'C’est le type de processeur que presque tous les PC utilisent depuis 15 ans. « AMD64 » est le nom de la conception 64 bits et fonctionne aussi bien avec les processeurs AMD qu’Intel. Si votre ordinateur fait tourner Windows 8 ou plus récent, c’est presque sûrement le cas.',
-      },
-      {
-        title: 'Qu’est-ce que le BIOS ?',
-        body:
-          'Le BIOS est l’ancienne façon de démarrer les ordinateurs, courante sur les machines d’avant 2012. Il affiche un menu en mode texte à l’allumage. Si votre PC a un BIOS, téléchargez l’édition GRUB.',
-      },
-      {
-        title: 'Qu’est-ce que l’UEFI ?',
-        body:
-          'L’UEFI est le remplaçant moderne du BIOS. Tous les ordinateurs vendus ces dix dernières années l’utilisent. Il démarre le système avec un joli menu graphique et, avec rEFInd, on se croirait presque sur un Mac. Si votre PC a l’UEFI, téléchargez l’édition rEFInd.',
-      },
-      {
-        title: 'Comment les distinguer ?',
-        body:
-          'Règle simple : si votre ordinateur est arrivé avec Windows 8, 10 ou 11, c’est de l’UEFI → choisissez rEFInd. Seuls les PC bien plus anciens (Windows 7 ou antérieur, grosso modo avant 2012) utilisent un BIOS → choisissez GRUB. Vous hésitez ? Utilisez le vérificateur de compatibilité ci-dessous.',
-      },
-    ],
-    compatTitle: 'Ça marchera sur votre PC ?',
-    compatLead:
-      'Écrivez le modèle de votre PC et nous demanderons à Google AI s’il peut faire tourner Pulsar OS et quelle édition télécharger.',
-    compatPlaceholder: 'ex. Lenovo ThinkPad T480, HP Pavilion 15, Dell Inspiron 3520…',
-    compatInputAria: 'Modèle de votre PC',
-    compatButton: 'Vérifier la compatibilité',
-    compatNote:
-      'Ouvre une recherche dans Google AI Mode avec votre modèle, les prérequis de Pulsar OS et l’édition qui convient.',
-    compatQuery:
-      'Mon ordinateur peut-il faire tourner Pulsar OS Bitten Fruit ? Modèle : {model}. Prérequis : processeur 64 bits (AMD64), 4 Go de RAM, 20 Go de disque, clé USB de 8 Go. Quelle édition dois-je utiliser, Debian ou Arch, et quelle variante d’amorçage : GRUB si le PC utilise un BIOS hérité, ou rEFInd s’il utilise l’UEFI ?',
+    bootNote: 'Les deux éditions incluent rEFInd et GRUB. L’ISO d’installation démarre avec rEFInd.',
+    uefiTitle: 'UEFI uniquement',
+    uefiBodyHtml:
+      'Pulsar OS n’est pas prévu pour les appareils avec BIOS. Ils sont très anciens et GNOME ne fonctionnerait pas. Pour les appareils anciens, nous lancerons bientôt la 3.0, basée sur Hyprland.',
+    installTitle: 'S’installe en environ une minute',
+    installBody:
+      'Comme Omarchy. Le temps peut varier selon votre matériel : nous l’avons testé sur une machine virtuelle.',
+    installDemoAria: 'Démo de l’installation de Pulsar OS 2.0',
     requirementsTitle: 'Ce qu’il vous faut',
     requirements: [
-      'Un processeur 64 bits (AMD64)',
-      '4 Go de RAM',
-      '20 Go d’espace disque libre',
-      'Une clé USB de 8 Go. Rien de plus.',
+      { id: 'arch', text: 'Un processeur 64 bits (AMD64)' },
+      { id: 'ram', text: '4 Go de RAM' },
+      { id: 'disk', text: '20 Go d’espace libre sur le disque' },
+      { id: 'usb', text: 'Une clé USB de 8 Go' },
     ],
-    requirementsNoteHtml:
-      'C’est tout. Et la meilleure façon de voir ce que ça donne ? <strong>Essayez-le sur votre propre PC</strong> : vous pouvez lancer Pulsar OS en direct depuis la clé USB, sans rien installer et sans changer ce qu’il y a déjà sur votre ordinateur.',
-    usbTitle: 'Mettre Pulsar OS sur la clé USB',
     usbBodyHtml:
-      'Sous Windows, utilisez <a class="text-secondary hover:underline" href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> et, quand il le demande, choisissez le <strong>mode DD</strong>. Sous Linux, utilisez <strong>Disques de GNOME</strong> (« Restaurer une image disque »). Nous recommandons de <strong>ne pas utiliser Etcher</strong> ni <strong>Ventoy</strong> (encore expérimental avec ces ISO).',
+      'Pour écrire l’ISO sur la clé USB : sous Windows, utilisez <a class="text-secondary hover:underline" href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> en <strong>mode DD</strong>, et sous Linux, utilisez <strong>Disques de GNOME</strong> (Restaurer l’image disque). N’utilisez pas Etcher ni Ventoy.',
     downloadsTitle: 'Prêt à télécharger Pulsar OS ?',
-    downloadsBody:
-      'Toutes les éditions et variantes d’amorçage sont sur notre page de téléchargements. Téléchargez l’ISO qui correspond à votre PC et essayez Pulsar OS en direct depuis la clé USB.',
+    downloadsBody: 'Vous pouvez l’essayer en live depuis la clé USB sans rien installer.',
     downloadsCta: 'Aller aux téléchargements',
-    copied: 'Copié ✓',
   },
 
   recovery: {
     aria: 'Récupération',
     eyebrow: 'Récupération',
-    title: 'Vous ne le casserez jamais.',
-    lead:
-      'Comme un Mac, Pulsar OS inclut une partition de récupération cachée. Mais nous sommes allés plus loin : aussi grave soit le désastre, il y a toujours un retour possible. Plus vous tombez bas, plus ça se complique, et pourtant chaque étape se récupère.',
-    steps: [
+    title: 'Récupération',
+    lead: 'Pulsar OS dispose d’un environnement de récupération, dans le style de macOS Recovery. L’ISO Live l’inclut aussi, avec des entrées Installateur, Débogage et Récupération dans rEFInd. Voici tout ce qu’il fait.',
+    imageAlt: 'Récupération de Pulsar OS',
+    groups: [
       {
-        title: 'Time Machine',
-        description:
-          'Votre système est sauvegardé sur un disque, une clé USB, un NAS ou l’un des 55 services cloud. Restaurez tout en un clic. On dirait même que rien ne s’est cassé.',
+        title: 'Restaurer',
+        items: [
+          { title: 'Instantanés du système', description: 'Revenez à l’état précédant une mise à jour. Les instantanés btrfs se font tout seuls avant une mise à jour, ou à la main, et se restaurent depuis Récupération.' },
+          { title: 'Réinstaller Pulsar OS', description: 'Utilise l’image enregistrée sur la machine. Conserve vos comptes et /home.' },
+          { title: 'Restaurer depuis une clé USB', description: 'Cherche des images .squashfs sur une clé USB, ou vous laisse choisir un fichier.' },
+          { title: 'Récupération par Internet', description: 'Télécharge un système neuf. Vous choisissez le système, la version et le miroir. Affiche la vitesse et le temps restant, peut être annulée et vérifie le SHA-256. Remplace uniquement le système et conserve /home.' },
+          { title: 'Sans image', description: 'S’il n’y a pas d’image de récupération, une page l’explique et propose une clé USB ou Internet.' },
+          { title: 'Disque de destination et chiffrement', description: 'Choisissez où restaurer et déverrouillez les disques chiffrés avec LUKS grâce à votre mot de passe.' },
+          { title: 'Choisissez vos applis', description: 'Cochez les applis et les pilotes à réinstaller après la restauration.' },
+          { title: 'Wi-Fi', description: 'Connectez-vous à des réseaux, y compris masqués, depuis la page Wi-Fi ou la barre des menus.' },
+        ],
       },
       {
-        title: 'Récupération par Internet',
-        description:
-          'Le système ne démarre pas ? Entrez dans Récupération et la Récupération par Internet télécharge un nouvel environnement de récupération depuis nos serveurs, à la manière d’Apple.',
-      },
-      {
-        title: 'Récupération par USB',
-        description:
-          'Pas de réseau ? Branchez une clé USB à l’environnement live qui contient un squashfs et restaurez depuis celle-ci.',
-      },
-      {
-        title: 'L’ISO live',
-        description:
-          'Vous avez effacé le gestionnaire d’amorçage ET la partition de récupération ? L’ISO que vous avez téléchargée pour installer Pulsar OS contient un environnement de récupération complet. Démarrez-la et réparez, réinitialisez ou revenez en arrière. Vous n’êtes jamais bloqué.',
+        title: 'Outils',
+        items: [
+          { title: 'Utilitaire de disque', description: 'Gère les disques et les partitions avec GParted.' },
+          { title: 'Sauver des fichiers', description: 'Copie vos dossiers utilisateur sur une clé USB.' },
+          { title: 'Terminal du système', description: 'Un terminal root dans votre système installé.' },
+          { title: 'Terminal', description: 'Un terminal root du système de récupération lui-même.' },
+          { title: 'Journaux et partage', description: 'Consultez les journaux et partagez-les avec un QR animé (scannez-le sur qrs.inled.es) ou avec FlyDrop.' },
+          { title: 'Seafari', description: 'Un navigateur web pour chercher de l’aide.' },
+          { title: 'Disposition du clavier', description: 'Choisissez parmi 8 dispositions. Redémarrer et Éteindre sont dans la barre des menus.' },
+          { title: '8 langues', description: 'L’interface est traduite en 8 langues.' },
+        ],
       },
     ],
-    bestCase: 'Meilleur cas',
-    worstCase: 'Pire cas',
-    level: 'Niveau {n}',
-    reassuranceTitle: 'Pas de panique !',
-    reassuranceBodyHtml:
-      'Et avec <strong class="text-on-surface-default">Time Machine</strong>, qui fonctionne à merveille avec un disque, une clé USB, un NAS ou 55 services cloud, vos données n’ont jamais été en danger.',
   },
 
   faq: {
     badge: 'Des questions ? Des réponses.',
     title: 'Questions fréquentes',
-    subtitle: 'Tout ce qu’il faut savoir sur l’édition PulsarOS Bitten Fruit.',
+    subtitle: 'Tout ce que vous devez savoir sur l’édition PulsarOS Bitten Fruit.',
     items: [
       {
-        question: 'Pourquoi choisir Pulsar OS plutôt qu’une autre distro façon Mac ?',
+        question: 'Pourquoi choisir Pulsar OS plutôt que d’autres distros de type Mac ?',
         answer:
-          'La plupart des distributions façon Mac existantes sont développées par une seule personne et ne sont belles qu’en apparence : à l’usage, elles ne sont pas vraiment utilisables. D’autres prétendent faire tourner des applis Mac, mais sont entièrement faites avec de l’IA.',
+          'La plupart des distributions de type Mac qui existent aujourd’hui sont développées par une seule personne et ne sont belles qu’au premier regard, mais ne sont pas vraiment utilisables ensuite. D’autres disent exécuter des applis Mac, mais sont entièrement faites avec l’IA.',
       },
       {
-        question: 'Qu’est-ce qui distingue Pulsar OS des autres distributions Linux ?',
+        question: 'Est-ce un vrai système ? Est-ce un autre bricolage vibe-codé ?',
         answer:
-          'Les distributions Linux classiques ne vous donnent qu’une base et un environnement graphique, mais beaucoup n’ajoutent même pas de fonctionnalités et très peu innovent. Pulsar OS cherche à reproduire l’apparence et, surtout, la façon de travailler des systèmes que les gens utilisent, pour offrir le meilleur de Linux avec le meilleur de, ici, macOS.',
+          'On voit actuellement fleurir des distributions Linux, voire des systèmes d’exploitation soi-disant faits de zéro par des gens sans aucune connaissance, que certains se définissent comme des vibe-coders, et d’autres sont même des arnaques dont les vidéos de démonstration sont de purs mockups HTML. Ne tombez pas dans ces pièges, faites confiance à un logiciel libre que vous pouvez essayer et vérifier, comme PulsarOS.',
       },
       {
         question: 'Puis-je l’installer sur mon MacBook ?',
         answer:
-          'Bien sûr, sur les MacBook à processeur Intel (fabriqués avant 2020). Nous travaillons sur une nouvelle version qui inclut tous les pilotes pour que tout fonctionne parfaitement sur votre Mac.',
+          'Bien sûr, sur les MacBook à puce Intel (ceux fabriqués avant 2020). Nous travaillons sur une nouvelle version qui inclut tous les pilotes pour que tout fonctionne parfaitement sur votre Mac.',
       },
       {
         question: 'Puis-je exécuter des applications macOS, Windows et Android ?',
         answer:
-          'Oui, bien sûr ; nous incluons toutes les applications nécessaires. Pour les applis macOS, il faut faire tourner un macOS complet dans une machine virtuelle sans accélération graphique si vous n’avez pas d’ancien GPU AMD ou NVIDIA ; ce n’est pas réparable, c’est une limite de macOS. Nous travaillerons bientôt sur la prise en charge des applis macOS…',
+          'OUI. Vous pouvez exécuter les applis Windows sans émulation, avec un vrai Windows en dessous ; vous pouvez aussi exécuter des applications macOS comme si elles étaient natives, sans machine virtuelle, ou un système macOS complet. Et aussi les applications Android de votre téléphone sur le PC.',
       },
       {
-        question: 'A-t-il un App Store ?',
+        question: 'A-t-il une boutique d’applications ?',
         answer:
-          'Oui, nous incluons un programme pratique qui permet d’installer des applications dans plusieurs formats sans toucher au code. Nous incluons aussi Pulsar Store, qui permet d’installer des applications développées par des gens qui aiment Pulsar OS, vérifiées par intelligence artificielle.',
+          'Oui, AppInstall est notre boutique d’applications : elle vous permet d’installer des applications dans plusieurs formats sans toucher au code. Nous incluons aussi Pulsar Store, qui permet d’installer des applications développées par des gens qui aiment Pulsar OS, vérifiées par intelligence artificielle.',
       },
     ],
-    talkTitle: 'Rejoignez la communauté et discutez',
+    talkTitle: 'Rejoignez-nous et parlez avec la communauté',
     talkBodyHtml:
-      'Bloqué à l’installation ? Une idée ? Vous voulez juste dire bonjour ? <strong class="text-on-surface-default">Notre communauté est bienveillante et nous sommes là tous les jours</strong> : quelle que soit votre question, quelqu’un répondra.',
-    discordDesc: 'L’endroit le plus animé',
+      'Bloqué sur l’installation ? Une proposition ? Vous voulez juste dire bonjour ? <strong class="text-on-surface-default">Notre communauté est sympa et nous sommes là tous les jours</strong> : quelle que soit votre question, quelqu’un répondra.',
+    discordDesc: 'Le lieu le plus fréquenté',
     telegramDesc: 'Questions rapides et actualités.',
-    matrixDesc: 'Ouvert et léger, pour les curieux.',
-    githubDesc: 'Voyez comment tout est fabriqué.',
+    githubDesc: 'Jetez un œil à la façon dont tout est fait.',
     auditBefore: 'Vous préférez vérifier par vous-même ?',
     auditLink: 'Auditez le code',
-    auditAfter: '— chaque ligne est publique.',
+    auditAfter: 'Chaque ligne est publique.',
   },
 
   community: {
     aria: 'Les personnes derrière Pulsar OS',
-    title: 'Les personnes derrière',
+    title: 'Les personnes derrière le projet',
     bodyHtml:
-      'Quand vous contribuez à Pulsar OS, de quelque manière que ce soit, votre contribution est reconnue. Nous sommes une équipe qui grandit, rejoignez-nous ! <br />Nous sommes une communauté sympathique, sans élitisme, sans politique ni idéologie, sans mauvaise humeur, et nous nous entraidons.',
+      'Quand vous contribuez à Pulsar OS, de quelque manière que ce soit, votre contribution est reconnue. Nous sommes une équipe qui grandit, rejoignez-nous ! <br />Nous sommes une communauté sympathique, sans élitisme, sans politique ni idéologie, sans mauvaise humeur, et nous nous aidons ensemble.',
     order: '(Par ordre d’arrivée)',
   },
 
   resources: {
     title: 'Liens utiles',
-    subtitle: 'Les liens dont vous aurez probablement besoin, ici à portée de main',
+    subtitle: 'Des liens dont vous aurez probablement besoin, ici à portée de main',
     open: 'Ouvrir',
     items: [
       {
-        title: 'App Store',
-        description: 'Installez des applis créées par la communauté PulsarOS, vérifiées par IA.',
+        title: 'Pulsar Store',
+        description: 'Installez des applis créées par la communauté PulsarOS, vérifiées par l’IA.',
       },
       {
         title: 'Aide et documentation',
-        description: 'Guides d’installation, matériel, contribution et bien plus.',
+        description: 'Guides d’installation, de matériel, de contribution et bien plus.',
       },
       {
-        title: 'Kit presse',
+        title: 'Identité de marque',
         description:
-          'Vous voulez écrire sur Pulsar OS sur internet ? Voici des ressources prévues pour ça.',
-      },
-      {
-        title: 'Signaler un bug',
-        description: 'Quelque chose est cassé ? Dites-le-nous sur BugMe et nous le réparerons.',
-      },
-      {
-        title: 'Flux RSS',
-        description: 'Abonnez-vous et recevez chaque version et actualité dans votre lecteur.',
+          'Logos, typographie et couleur de Pulsar OS, avec les fichiers à télécharger.',
       },
     ],
   },
@@ -497,62 +550,31 @@ export const fr: Content = {
     columns: [
       {
         title: 'Explorer PulsarOS',
-        links: [
-          'Édition Bitten Fruit',
-          'Restauration de session',
-          'Assistant IA Sayri',
-          'Recherche Spotlight',
-          'Centre de contrôle',
-        ],
+        links: ['Nouveautés de la 2.0', 'Compatibilité', 'Pulsar Phone', 'Éditions', 'Récupération'],
       },
       {
-        title: 'Virtualisation',
-        links: [
-          'MacBoat (OpenCore)',
-          'WinBoat App Runtime',
-          'DroidTux Mobile',
-          'Synchronisation GSConnect',
-          'Passthrough natif KVM',
-        ],
+        title: 'Télécharger',
+        links: ['Télécharger l’ISO de Bitten Fruit', 'Notes de version'],
       },
       {
-        title: 'Écosystème et applis',
-        links: [
-          'App Store (Flathub et AUR)',
-          '55 services cloud',
-          'Fonds d’écran dynamiques',
-          'Remappeur de touches macOS',
-        ],
+        title: 'Communauté',
+        links: ['Discord', 'Telegram', 'Reddit', 'YouTube'],
       },
       {
-        title: 'Éditions et téléchargements',
-        links: [
-          'Debian Stable Core',
-          'Arch Rolling Core',
-          'Télécharger l’ISO de Bitten Fruit',
-          'Notes de version',
-        ],
-      },
-      {
-        title: 'Communauté et valeurs',
-        links: [
-          'Dépôt GitHub',
-          'Signaler un bug',
-          'Flux RSS',
-          'Open source (MIT-INLED)',
-          'Architecture respectueuse de la vie privée',
-          'Compatibilité matérielle',
-        ],
+        title: 'Aide et code',
+        links: ['Aide et documentation', 'Signaler un bug', 'Flux RSS', 'Dépôt GitHub'],
       },
     ],
+    brandLink: 'Identité de marque',
     footnotes: [
-      '1. PulsarOS Bitten Fruit est un projet indépendant de distribution Linux open source. macOS, Mac, OpenCore et les éléments de design du logo Apple sont des marques déposées d’Apple Inc. aux États-Unis et dans d’autres pays et régions.',
-      '2. La machine virtuelle macOS n’a pas d’accélération graphique !',
+      '1. Pulsar OS est un projet indépendant open source, sans affiliation, parrainage ni approbation d’Apple Inc.',
+      '2. ™ Apple, macOS, Mac, iCloud, Finder, QuickTime Player, Spotlight, Time Machine, Mission Control, Touch ID, Face ID, Dynamic Island, AirDrop et AirPlay sont des marques commerciales d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions. Elles sont mentionnées uniquement pour indiquer à quelle fonction de macOS correspond chaque fonction de Pulsar OS. Les noms des fonctions de Pulsar OS sont propres.',
+      '3. Chromecast, Android TV et Google Drive sont des marques de Google LLC ; Windows, OneDrive et Microsoft sont des marques de Microsoft Corporation. Les autres noms et marques appartiennent à leurs propriétaires respectifs.',
     ],
     moreWaysHtml:
-      'Autres façons d’obtenir PulsarOS : <a href="{downloads}" target="_blank" rel="noopener" class="text-primary hover:underline font-normal">téléchargez l’ISO de Bittenfruit</a> ou <a href="{github}" target="_blank" rel="noopener" class="text-primary hover:underline font-normal">contribuez sur GitHub</a>.',
+      'Plus de façons d’obtenir PulsarOS : <a href="{downloads}" target="_blank" rel="noopener" class="text-primary hover:underline font-normal">téléchargez l’ISO de Bittenfruit</a> ou <a href="{github}" target="_blank" rel="noopener" class="text-primary hover:underline font-normal">contribuez sur GitHub</a>.',
     creditsHtml:
-      'Premier site développé par notre formidable collaborateur <a href="https://www.victorrosario.dev/" target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">Victor Rosario (design principal)</a>. Nouveaux changements par <a href="https://jaimegh.com" target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">JaimeGH</a>',
+      'Premier site web développé par notre grand collaborateur <a href="https://www.victorrosario.dev/" target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">Victor Rosario (design principal)</a>. Nouveaux changements par <a href="https://jaimegh.com" target="_blank" rel="noopener" class="hover:text-on-surface-default hover:underline">JaimeGH</a>',
     legal: {
       github: 'GitHub',
       releases: 'Versions',
@@ -563,15 +585,16 @@ export const fr: Content = {
   },
 
   banner: {
-    text: 'Nous préparons la plus grande mise à jour de Pulsar OS : la version 2.0',
+    text: 'Attention ! Nous préparons la 2.0, ce site contient des vidéos obsolètes et sera donc bientôt mis à jour',
     link: 'Rejoignez Discord pour rester informé →',
   },
 
   popup: {
     close: 'Fermer la fenêtre',
     comingSoon: 'Bientôt disponible',
-    body: 'Le plus grand changement de Pulsar OS. Personne ne fait ce que nous faisons. Aucune distro n’a réussi ça. Restez à l’écoute !',
+    body: 'Le plus grand changement de Pulsar OS. Personne ne fait ce que nous faisons. Aucune distro n’y est parvenue. Restez attentifs !',
     discord: 'Rejoindre Discord',
+    progress: "Voir la progression",
   },
 
   floating: {
@@ -584,5 +607,8 @@ export const fr: Content = {
   lightbox: {
     maximize: 'Agrandir {name}',
     close: 'Fermer la vidéo',
+    seek: 'Position de la vidéo',
+    play: 'Lire',
+    pause: 'Pause',
   },
 } as Content;

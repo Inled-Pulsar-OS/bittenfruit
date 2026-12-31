@@ -1,0 +1,17 @@
+---
+// Isotipo en línea. Los colores del degradado salen de src/data/extra.ts (brand.markGradient).
+import { brand } from '@/data/extra';
+interface Props { class?: string; mono?: string; id?: string }
+const { class: cls = '', mono, id = 'bm' } = Astro.props;
+const { from, to } = brand.markGradient;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 70" class={cls} aria-hidden="true" focusable="false">
+  {!mono && (
+    <defs>
+      <linearGradient id={`${id}-a`} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color={from} /><stop offset="1" stop-color={to} /></linearGradient>
+      <linearGradient id={`${id}-b`} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color={from} /><stop offset="1" stop-color={to} /></linearGradient>
+    </defs>
+  )}
+  <circle cx="14" cy="14" r="14" fill={mono ?? `url(#${id}-a)`} />
+  <circle cx="49" cy="42" r="28" fill={mono ?? `url(#${id}-b)`} />
+</svg>

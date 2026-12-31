@@ -20,6 +20,22 @@
        url('/fonts/inter/inter-latin-wght-italic.woff2') format('woff2');
 }
 
+/* Open Runde (OFL), used only in the hero for now */
+@font-face {
+  font-family: 'Open Runde';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/openrunde/OpenRunde-Semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Runde';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/openrunde/OpenRunde-Bold.woff2') format('woff2');
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -54,7 +70,7 @@
   --space-lg: 44px;
   --space-xl: 102px;
 
-  --font-display: "Inter Variable", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Open Runde", "Inter Variable", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-text: "Inter Variable", "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -194,4 +210,19 @@ html:lang(ja) {
 
 @keyframes assetSpin {
   to { transform: rotate(360deg); }
+}
+
+/* Open Runde para titulares de marca (solo 600 y 700 disponibles) */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+.font-runde {
+  font-family: 'Open Runde', var(--font-display);
+}
+
+/* Secciones del final de la página: no se pintan hasta que se acercan (carga más ligera) */
+#recovery-section, #faq-section, #community, #resources-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }

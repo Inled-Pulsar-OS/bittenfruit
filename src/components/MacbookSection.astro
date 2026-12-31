@@ -1,0 +1,61 @@
+---
+import { macbookMedia } from '@/data/extra';
+import MaximizableVideo from '@/components/MaximizableVideo.astro';
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+const t = getContent(getLocale(Astro.url.pathname));
+const macbook = t.macbook;
+---
+
+<section id="benefits-section" aria-label={macbook.aria} class="py-20 sm:py-28 bg-surface-default text-on-surface-default px-4 sm:px-6 border-t border-neutral-100">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="gsap-text-reveal text-4xl sm:text-5xl font-bold tracking-tight mb-4 max-w-3xl text-balance">{macbook.title}</h2>
+    <p class="text-on-surface-muted text-lg max-w-2xl mb-12">{macbook.lead}</p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div>
+        <p class="font-semibold">{macbook.deviceTitle}</p>
+        <p class="text-on-surface-muted text-[14px] mb-6">{macbook.deviceSpecs}</p>
+        <dl class="grid grid-cols-2 gap-x-8 gap-y-6">
+          {macbook.stats.map((s) => (
+            <div>
+              <dt class="text-xl sm:text-2xl font-bold tracking-tight text-primary leading-tight">{s.value}</dt>
+              <dd class="text-[14px] font-semibold mt-1">{s.label}</dd>
+              {s.text && <dd class="text-[13px] text-on-surface-muted">{s.text}</dd>}
+            </div>
+          ))}
+        </dl>
+        <p class="text-[12px] text-on-surface-muted mt-6">{macbook.measuredNote}</p>
+      </div>
+
+      <figure class="rounded-[var(--radius-xl)] overflow-hidden bg-surface-muted">
+        <MaximizableVideo
+          flush
+          src={macbookMedia.src}
+          poster={macbookMedia.poster}
+          ariaLabel={macbook.videoTitle}
+          videoId="macbook-face-login"
+          maximizeLabel={t.lightbox.maximize}
+          closeLabel={t.lightbox.close}
+        />
+        <figcaption class="p-5">
+          <p class="font-bold tracking-tight">{macbook.videoTitle}</p>
+          <p class="text-[14px] text-on-surface-muted mt-1">{macbook.videoText}</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-14 max-w-3xl">
+      <p class="text-xl font-bold tracking-tight">{macbook.flagshipTitle}</p>
+      <p class="text-on-surface-muted mt-1 leading-relaxed">{macbook.flagshipText}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 mt-12">
+      {macbook.extras.map((e) => (
+        <p class="text-on-surface-muted text-[15px] leading-relaxed">
+          <strong class="text-on-surface-default font-semibold">{e.title}</strong>{' '}{e.text}
+        </p>
+      ))}
+    </div>
+  </div>
+</section>

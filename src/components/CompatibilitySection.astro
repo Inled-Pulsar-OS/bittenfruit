@@ -1,0 +1,87 @@
+---
+import MaximizableVideo from '@/components/MaximizableVideo.astro';
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+import { media, poster, ASSETS } from '@/data/media';
+
+const locale = getLocale(Astro.url.pathname);
+const t = getContent(locale);
+
+const demos: Record<string, { src: string; poster: string }> = {
+  windows: { src: media('compat-windows'), poster: poster('compat-windows') },
+  'macos-apps': { src: media('compat-macos-apps'), poster: poster('compat-macos-apps') },
+  'macos-full': { src: media('compat-macos-full'), poster: poster('compat-macos-full') },
+};
+const logos: Record<string, { src: string; alt: string }> = {
+  windows: { src: ASSETS.windowsLogo, alt: t.compat.windowsLogoAlt },
+  'macos-full': { src: ASSETS.reimsImage, alt: t.compat.reimsAlt },
+  'phone-apps': { src: ASSETS.phoneLogo, alt: t.compat.phoneLogoAlt },
+};
+---
+
+<section
+  id="compatibility"
+  aria-label={t.compat.aria}
+  class="relative bg-[#f5f5f7] text-[#1d1d1f] border-t border-neutral-100 overflow-hidden py-24 sm:py-32"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <header class="text-center max-w-2xl mx-auto mb-14">
+      <img
+        src={ASSETS.ecosystemApps}
+        alt={t.compat.ecosystemAlt}
+        class="mx-auto mb-8 w-40 sm:w-52 h-auto"
+        width="208"
+        height="208"
+        loading="lazy"
+      />
+      <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight mb-4 leading-tight">{t.compat.title}</h2>
+      <p class="text-lg text-on-surface-muted">{t.compat.lead}</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {t.compat.cards.map((card, index) => {
+        const demo = demos[card.id];
+        return (
+          <article class="gsap-bento-card bg-surface-default rounded-[var(--radius-xl)] overflow-hidden flex flex-col">
+            <div>
+              {demo ? (
+                <MaximizableVideo
+                  flush
+                  src={demo.src}
+                  poster={demo.poster}
+                  ariaLabel={card.demoAria}
+                  videoId={`compat-video-${index}`}
+                  maximizeLabel={t.lightbox.maximize}
+                  closeLabel={t.lightbox.close}
+                />
+              ) : (
+                <img
+                  src={ASSETS.phoneDemoPoster}
+                  alt={'imageAlt' in card ? card.imageAlt : ''}
+                  class="w-full aspect-video object-cover"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              {logos[card.id] && (
+                <img src={logos[card.id].src} alt={logos[card.id].alt} class="size-8 object-contain" width="32" height="32" loading="lazy" />
+              )}
+              <h3 class="text-2xl font-semibold font-display">{card.title}</h3>
+            </div>
+            <p class="text-base text-on-surface-muted leading-relaxed">{card.body}</p>
+            {'linkUrl' in card && (
+              <a href={card.linkUrl} target="_blank" rel="noopener" class="mt-4 text-secondary hover:underline font-medium self-start">
+                {card.link} &rarr;
+              </a>
+            )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

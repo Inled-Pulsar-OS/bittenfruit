@@ -24,7 +24,7 @@ const AVATARS = [
   <header id="hero-text" class="max-w-4xl mx-auto flex flex-col items-center z-10">
 
 
-    <h1 class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-6 text-balance" set:html={t.hero.titleHtml} />
+    <h1 style="font-family: 'Open Runde', var(--font-display);" class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-6 text-balance" set:html={t.hero.titleHtml} />
 
     <!-- Rotating pull-up subhead (GSAP: one phrase pulls up at a time) -->
     <div class="gsap-reveal-hero pull-up-viewport relative h-[52px] sm:h-[68px] overflow-hidden w-full mb-8">
@@ -37,14 +37,18 @@ const AVATARS = [
       </div>
     </div>
 
+    <p class="gsap-reveal-hero max-w-2xl text-[16px] sm:text-[19px] font-semibold text-on-surface-default leading-snug text-balance mb-2" set:html={t.hero.announce} />
+    <p class="gsap-reveal-hero text-[13px] sm:text-[14px] text-on-surface-muted mb-8">{t.hero.announceNote}</p>
+
     <div class="gsap-reveal-hero flex flex-wrap items-stretch justify-center gap-3 sm:gap-4 w-full mb-10">
       <a
-        href={SITE_CONFIG.downloadsUrl}
+        href={`https://downloads-os.inled.es/${locale}/`}
         target="_blank"
         rel="noopener"
+        data-ev="pulsar_20"
         class="inline-flex whitespace-nowrap items-center justify-center gap-1.5 bg-[#121212] border border-white/10 text-white rounded-[32px] px-5 py-3 min-h-[56px] sm:min-h-[65px] text-sm sm:text-base font-medium transition-colors hover:bg-white/10"
       >
-        {t.hero.comingSoon}
+        {t.hero.download}
         <span
           class="text-[21px] sm:text-[26px] font-bold tracking-tight"
           style="background: linear-gradient(to bottom, #ffffff 0%, #1a1a1a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
@@ -56,6 +60,7 @@ const AVATARS = [
         href="https://link.inled.es/discord"
         target="_blank"
         rel="noopener noreferrer"
+        data-ev="discord_join"
         class="inline-flex whitespace-nowrap items-center justify-center gap-1.5 bg-[#5865f2] text-white rounded-[32px] px-5 py-3 min-h-[56px] sm:min-h-[65px] text-sm sm:text-base font-medium transition-colors hover:bg-[#4752c4]"
         aria-label={t.hero.discord}
       >
@@ -65,7 +70,7 @@ const AVATARS = [
     </div>
 
     <!-- Community trust band -->
-    <div class="gsap-reveal-hero community-band flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+    <div class="gsap-reveal-hero community-band flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-3 mb-12 lg:-mx-40 lg:flex-nowrap">
       <span class="text-[15px] text-on-surface-muted">{t.hero.madeBy}</span>
       <div class="avatar-stack inline-flex items-center space-x-[-3px]">
         {AVATARS.map((person) => (
@@ -83,7 +88,14 @@ const AVATARS = [
       <span class="text-[15px] text-on-surface-muted">
         {t.hero.trust} <span class="text-on-surface-default font-medium">{t.hero.trustSource}</span>
       </span>
+      <span class="text-[15px] text-on-surface-muted inline-flex items-center gap-2">
+        {t.hero.featuredOn}
+        <a href="https://distrowatch.com/table.php?distribution=pulsar" target="_blank" rel="noopener nofollow" aria-label="DistroWatch" class="opacity-80 hover:opacity-100 transition-opacity">
+          <img src="/assets/press/distrowatch.webp" alt="DistroWatch" class="h-5 w-auto" width="187" height="24" loading="lazy" decoding="async" />
+        </a>
+      </span>
     </div>
+
   </header>
 
 </section>

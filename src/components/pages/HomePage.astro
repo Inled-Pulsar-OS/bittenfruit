@@ -1,27 +1,31 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import HeroSection from '@/components/HeroSection.astro';
+import VideoSection from '@/components/VideoSection.astro';
 import PinnedFeaturesSection from '@/components/PinnedFeaturesSection.astro';
 import PulsarPhoneSection from '@/components/PulsarPhoneSection.astro';
-import PulsarWindowsSection from '@/components/PulsarWindowsSection.astro';
-import CloudProvidersSection from '@/components/CloudProvidersSection.astro';
+import CompatibilitySection from '@/components/CompatibilitySection.astro';
+import FlySection from '@/components/FlySection.astro';
+import CommunityCarousel from '@/components/CommunityCarousel.astro';
 import EditionsSection from '@/components/EditionsSection.astro';
-import BenefitsSection from '@/components/BenefitsSection.astro';
 import RecoverySection from '@/components/RecoverySection.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import CommunitySection from '@/components/CommunitySection.astro';
+import MacbookSection from '@/components/MacbookSection.astro';
 import ResourcesSection from '@/components/ResourcesSection.astro';
 ---
 
 <Layout>
   <HeroSection />
+  <VideoSection />
   <PinnedFeaturesSection />
+  <CommunityCarousel />
+  <CompatibilitySection />
   <PulsarPhoneSection />
-  <PulsarWindowsSection />
-  <BenefitsSection />
+  <FlySection />
+  <MacbookSection />
   <EditionsSection />
   <RecoverySection />
-  <CloudProvidersSection />
   <FAQSection />
   <CommunitySection />
   <ResourcesSection />
