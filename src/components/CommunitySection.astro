@@ -55,7 +55,7 @@ const t = getContent(locale);
             </div>
             {person.role && (
               <span class="text-xs sm:text-[13px] font-medium text-on-surface-muted text-center mt-1 max-w-[220px]">
-                {person.role}
+                {person.roleI18n?.[locale] ?? person.role}
               </span>
             )}
           </div>
