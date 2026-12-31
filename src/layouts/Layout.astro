@@ -80,7 +80,7 @@ const faqSchema = {
 		<!-- Pick the visitor's language on first visit: saved choice, then browser, then IP -->
 		<script is:inline>
 			(function () {
-				var AUTO = ['es', 'it', 'fr', 'de'];
+				var AUTO = ['es', 'it', 'fr', 'de', 'ja'];
 				var KEY = 'pulsar-locale';
 				var path = location.pathname;
 				var segment = path.split('/').filter(Boolean)[0];
@@ -116,7 +116,8 @@ const faqSchema = {
 					PR: 'es', CR: 'es', PA: 'es', CU: 'es',
 					IT: 'it', SM: 'it', VA: 'it',
 					FR: 'fr', BE: 'fr', MC: 'fr', LU: 'fr',
-					DE: 'de', AT: 'de', CH: 'de', LI: 'de'
+					DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+					JP: 'ja'
 				};
 
 				function byTimeZone() {
@@ -126,6 +127,7 @@ const faqSchema = {
 						if (zone.indexOf('Europe/Rome') === 0) return 'it';
 						if (zone.indexOf('Europe/Paris') === 0 || zone.indexOf('Europe/Monaco') === 0) return 'fr';
 						if (zone.indexOf('Europe/Berlin') === 0 || zone.indexOf('Europe/Vienna') === 0 || zone.indexOf('Europe/Zurich') === 0) return 'de';
+						if (zone.indexOf('Asia/Tokyo') === 0) return 'ja';
 					} catch (e) {}
 					return null;
 				}

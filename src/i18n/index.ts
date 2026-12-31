@@ -4,8 +4,9 @@ import { es } from './es';
 import { it } from './it';
 import { fr } from './fr';
 import { de } from './de';
+import { ja } from './ja';
 
-export const CONTENT: Record<Locale, Content> = { en, es, it, fr, de };
+export const CONTENT: Record<Locale, Content> = { en, es, it, fr, de, ja };
 
 export function getContent(locale: Locale = DEFAULT_LOCALE): Content {
   return CONTENT[locale] ?? en;
