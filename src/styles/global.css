@@ -110,8 +110,8 @@
 
 /* Japanese: system CJK fonts, no tight tracking, phrase-aware line breaks */
 html:lang(ja) {
-  --font-display: "Inter Variable", "Inter", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
-  --font-text: var(--font-display);
+  --font-display: "Open Runde", "Inter Variable", "Inter", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-text: "Inter Variable", "Inter", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
   line-break: strict;
   word-break: auto-phrase;
   overflow-wrap: anywhere;

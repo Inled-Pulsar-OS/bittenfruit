@@ -29,13 +29,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
 // In dev the image is served by the local server (production does not have it until deploy).
 const ogImageUrl = new URL(ASSETS.ogImage, import.meta.env.DEV ? Astro.url.origin : canonicalURL).href;
 const ogVideoUrl = ASSETS.ogVideo;
-const OG_LOCALES: Record<string, string> = { en: 'en_US', es: 'es_ES', it: 'it_IT', fr: 'fr_FR', de: 'de_DE' };
+const OG_LOCALES: Record<string, string> = { en: 'en_US', es: 'es_ES', it: 'it_IT', fr: 'fr_FR', de: 'de_DE', ja: 'ja_JP' };
 const OG_ALT: Record<string, string> = {
   en: 'The Pulsar OS 2.0 desktop with widgets, notifications and liquid glass',
   es: 'El escritorio de Pulsar OS 2.0 con widgets, notificaciones y cristal líquido',
   fr: 'Le bureau de Pulsar OS 2.0 avec widgets, notifications et verre liquide',
   it: 'Il desktop di Pulsar OS 2.0 con widget, notifiche e vetro liquido',
   de: 'Der Pulsar-OS-2.0-Desktop mit Widgets, Mitteilungen und Liquid Glass',
+  ja: 'ウィジェット、通知、Liquid Glassを備えたPulsar OS 2.0のデスクトップ',
 };
 
 const softwareSchema = {

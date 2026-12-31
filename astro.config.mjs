@@ -58,5 +58,5 @@ export default defineConfig({
     }
   },
   site: 'https://bittenfruit.inled.es',
-  integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', it: 'it', fr: 'fr', de: 'de' } } }), exportPublicJson()],
+  integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', it: 'it', fr: 'fr', de: 'de', ja: 'ja' } } }), exportPublicJson()],
 });
