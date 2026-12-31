@@ -30,7 +30,7 @@ const AVATARS = [
     <div class="gsap-reveal-hero pull-up-viewport relative h-[52px] sm:h-[68px] overflow-hidden w-full mb-8">
       <div class="pull-up-track absolute inset-0 flex items-center justify-center w-full">
         {t.hero.phrases.map((phrase) => (
-          <div class="pull-up-item absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 text-[16px] sm:text-[20px] text-on-surface-muted leading-tight text-center">
+          <div class="pull-up-item absolute top-1/2 -translate-y-1/2 inset-x-0 text-[16px] sm:text-[20px] text-on-surface-muted leading-tight text-center">
             {phrase}
           </div>
         ))}
@@ -108,9 +108,14 @@ const AVATARS = [
       height: auto;
       min-height: auto;
     }
+    .pull-up-track {
+      position: static;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
     .pull-up-item {
-      opacity: 1;
-      transform: none;
+      position: static;
+      translate: none;
     }
   }
 </style>

@@ -1,4 +1,4 @@
-export const LOCALES = ['en', 'es', 'it', 'fr', 'de'] as const;
+export const LOCALES = ['en', 'es', 'it', 'fr', 'de', 'ja'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -11,6 +11,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   it: 'Italiano',
   fr: 'Français',
   de: 'Deutsch',
+  ja: '日本語',
 };
 
 /** Value used for `<html lang>` and hreflang. */
@@ -20,6 +21,7 @@ export const LOCALE_TAGS: Record<Locale, string> = {
   it: 'it',
   fr: 'fr',
   de: 'de',
+  ja: 'ja',
 };
 
 export function isLocale(value: string | undefined): value is Locale {

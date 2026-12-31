@@ -108,6 +108,24 @@
   }
 }
 
+/* Japanese: system CJK fonts, no tight tracking, phrase-aware line breaks */
+html:lang(ja) {
+  --font-display: "Open Runde", "Inter Variable", "Inter", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-text: "Inter Variable", "Inter", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+
+  & #main-root > header {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+
+  & .tracking-tight {
+    letter-spacing: normal;
+  }
+}
+
 /* Custom Tailwind v4 Utilities */
 @utility apple-button-primary {
   display: inline-flex;
