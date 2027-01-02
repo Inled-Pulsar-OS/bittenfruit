@@ -17,6 +17,7 @@ export const en = {
     home: 'PulsarOS Bitten Fruit Home',
     download: 'Download ISO',
     language: 'Change language',
+    theme: 'Toggle dark mode',
     primary: 'Primary navigation',
     overview: 'Overview',
     features: 'Features',
@@ -31,24 +32,14 @@ export const en = {
 
   hero: {
     titleHtml:
-      'The real<br /><span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-[#1d1d1f] text-transparent bg-clip-text">OS</span> experience<br />on Linux',
+      'The real<br /><span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-on-surface-default text-transparent bg-clip-text">OS</span> experience<br />on Linux',
     aria: 'Main overview',
-    phrases: [
-      'No reinventing the wheel',
-      'Based on real user needs',
-      'Not just another GNOME/KDE with a theme on top',
-      'No AI slop or hate - AI as a help',
-      'With a real ecosystem, from phone to Windows',
-      'With direct support from the developers',
-    ],
     download: 'Download',
-    announce: 'We promised it before 2027, and today, December 29, <strong>we present Pulsar OS 2.0</strong>.',
-    announceNote: '(Preview, because I forgot to change the name.)',
     discord: 'Join Discord',
     madeBy: 'Made by the community',
     trust: '+1,000 people trust PulsarOS',
     trustSource: '(SourceForge data)',
-    featuredOn: 'Featured on',
+    seenOn: 'As seen on',
     avatarSuffix: 'avatar',
   },
 
@@ -284,6 +275,50 @@ export const en = {
     ],
   },
 
+  news: {
+    aria: 'Notices and news',
+    title: 'Notices and news',
+    lead: 'Updates from the Pulsar OS team.',
+    latest: 'Latest notice',
+    more: 'Show more notices',
+    less: 'Show fewer notices',
+  },
+  noslop: {
+    aria: 'Our approach to AI',
+    title: 'No slop, yes AI',
+    alt: 'Seal: Certified. No slop, yes AI. Don’t hate. Trust the distro.',
+    paragraphs: [
+      'We are the first ones interested in the security and quality of Pulsar OS. Each developer who collaborates uses AI as they see fit, and we review the whole system thoroughly before publishing.',
+      'The review is done by people, so small mistakes can still happen, but it gives you more confidence.',
+      'We do not reinvent what is critical. Where a mature solution already exists, we use it. That is how Pulsar OS offers confidence while staying on the latest technology thanks to AI.',
+      'For us AI is a tool: we do not hate it and we are not crazy about it.',
+    ],
+  },
+  tech: {
+    aria: 'Technical information',
+    title: 'Technical information',
+    lead: 'What is worth knowing before you review Pulsar OS.',
+    items: [
+      { label: 'Base', body: 'Based on GNOME: version 48 on Debian and version 51 on Arch.' },
+      { label: 'Made by us', body: 'Most of the applications we include are made by us. We also use other projects, which we list in the PKG README.', linkLabel: 'Read the PKG README' },
+      { label: 'Finder', body: 'Finder is our own file manager. It is not Nautilus.' },
+      { label: 'Settings', body: 'The Settings app is also our own.' },
+      { label: 'Browser', body: 'The Seafari browser (now Sailor) is ours too.' },
+      { label: 'Why “Preview”', body: '2.0 is called Preview because it is not a release candidate (RC) yet.' },
+    ] as Array<{ label: string; body: string; linkLabel?: string }>,
+  },
+  reviews: {
+    aria: 'YouTube reviews',
+    title: 'YouTube reviews',
+    lead: 'What creators say after trying Pulsar OS 2.0.',
+    quote: 'It feels more macOS than macOS.',
+    quoteBy: 'Mattscreative, on YouTube',
+    teamLabel: 'Reply from the Pulsar OS team',
+    play: 'Play the review',
+    responses: {
+      sqQENxf1Xgo: 'Thanks for trying Pulsar OS 2.0 and for the review. We have fixed all the errors that show up in the video and we will deploy the fixes soon.',
+    } as Record<string, string>,
+  },
   video: {
     aria: 'Pulsar OS 2.0 video',
     play: 'Play the Pulsar OS 2.0 video',

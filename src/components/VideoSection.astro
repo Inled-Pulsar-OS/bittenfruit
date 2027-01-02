@@ -2,43 +2,19 @@
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
 import { ASSETS } from '@/data/media';
+import YouTubeEmbed from '@/components/YouTubeEmbed.astro';
 
 const t = getContent(getLocale(Astro.url.pathname));
-const src = `https://www.youtube-nocookie.com/embed/${ASSETS.introVideoId}?autoplay=1&rel=0`;
 ---
 
-<section id="video" aria-label={t.video.aria} class="bg-[#f5f5f7] text-[#1d1d1f] px-4 sm:px-6 py-16 sm:py-24">
+<section id="video" aria-label={t.video.aria} class="bg-section-alt text-on-surface-default px-4 sm:px-6 py-16 sm:py-24">
   <div class="max-w-5xl mx-auto">
-    <!-- The YouTube player loads only after the user clicks play -->
-    <div
-      class="aspect-video overflow-hidden rounded-[var(--radius-xl)] bg-black"
-      data-yt-intro
-      data-src={src}
-      data-title={t.video.aria}
-    >
-      <button type="button" class="relative w-full h-full flex items-center justify-center text-white cursor-pointer" aria-label={t.video.play}>
-        <img src={ASSETS.introVideoPoster} alt="" class="absolute inset-0 w-full h-full object-cover" width="1280" height="720" loading="lazy" />
-        <span class="relative flex items-center justify-center size-20 sm:size-24 rounded-full bg-[#0071e3] text-white shadow-[0_8px_32px_rgba(0,0,0,.45)] ring-4 ring-white transition-transform duration-300 hover:scale-105"><svg class="size-9 sm:size-11 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-      </button>
-    </div>
+    <YouTubeEmbed
+      id={ASSETS.introVideoId}
+      poster={ASSETS.introVideoPoster}
+      title={t.video.aria}
+      playLabel={t.video.play}
+      class="rounded-[var(--radius-xl)]"
+    />
   </div>
 </section>
-
-<script>
-  function initIntroVideo() {
-    document.querySelectorAll<HTMLElement>('[data-yt-intro]').forEach((box) => {
-      box.querySelector('button')?.addEventListener('click', () => {
-        const iframe = document.createElement('iframe');
-        iframe.src = box.dataset.src ?? '';
-        iframe.title = box.dataset.title ?? '';
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.className = 'w-full h-full border-0';
-        box.replaceChildren(iframe);
-      }, { once: true });
-    });
-  }
-  document.addEventListener('astro:page-load', initIntroVideo);
-  if (document.readyState !== 'loading') initIntroVideo();
-  else document.addEventListener('DOMContentLoaded', initIntroVideo);
-</script>

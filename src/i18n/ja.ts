@@ -25,6 +25,7 @@ export const ja: Content = {
     home: 'PulsarOS Bitten Fruit ホーム',
     download: 'ISOをダウンロード',
     language: '言語を変更',
+    theme: 'ダークモードを切り替える',
     primary: 'メインナビゲーション',
     overview: '概要',
     features: '機能',
@@ -39,24 +40,14 @@ export const ja: Content = {
 
   hero: {
     titleHtml:
-      'Linuxで味わう<br />本物の<span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-[#1d1d1f] text-transparent bg-clip-text">OS</span><br />体験',
+      'Linuxで味わう<br />本物の<span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-on-surface-default text-transparent bg-clip-text">OS</span><br />体験',
     aria: 'トップの概要',
-    phrases: [
-      '車輪の再発明はしません',
-      'ユーザーの本当のニーズに基づいて開発',
-      'テーマを被せただけのGNOME/KDEではありません',
-      'AIの粗製乱造もAI嫌いもなし。AIは手助けとして',
-      'スマホからWindowsまで、本物のエコシステム',
-      '開発者が直接サポート',
-    ],
     download: 'ダウンロード',
-    announce: '2027年より前にとお約束したとおり、本日12月29日、<strong>Pulsar OS 2.0を発表します</strong>。',
-    announceNote: '（名前を変え忘れたので、プレビュー版です。）',
     discord: 'Discordに参加',
     madeBy: 'コミュニティが開発',
     trust: '1,000人以上がPulsarOSを信頼',
     trustSource: '（SourceForgeのデータ）',
-    featuredOn: '掲載メディア',
+    seenOn: '掲載・紹介',
     avatarSuffix: 'のアバター',
   },
 
@@ -224,6 +215,50 @@ export const ja: Content = {
     ],
   },
 
+  news: {
+    aria: 'お知らせとニュース',
+    title: 'お知らせとニュース',
+    lead: 'Pulsar OSチームからの最新情報。',
+    latest: '最新のお知らせ',
+    more: 'さらに表示',
+    less: '表示を減らす',
+  },
+  noslop: {
+    aria: 'AIへの取り組み',
+    title: '雑な作りはしない。AIは使う。',
+    alt: 'シール: Certified。No slop, yes AI。Don’t hate。Trust the distro。',
+    paragraphs: [
+      '私たちは、Pulsar OSの安全性と品質に誰よりも関心を持っています。開発に参加する各自が必要に応じてAIを使い、公開する前にシステム全体を徹底的にレビューしています。',
+      'レビューは人の手で行うため、小さな不具合が残ることはありますが、そのぶん安心して使えます。',
+      '重要な部分は作り直しません。成熟した解決策がすでにあれば、それを使います。だからPulsar OSは、AIのおかげで最新の技術を取り入れながら、信頼できるシステムになっています。',
+      '私たちにとってAIは道具です。嫌ってもいませんし、夢中でもありません。',
+    ],
+  },
+  tech: {
+    aria: '技術情報',
+    title: '技術情報',
+    lead: 'Pulsar OSをレビューする前に知っておきたいこと。',
+    items: [
+      { label: 'ベース', body: 'GNOMEベースです。Debianではバージョン48、Archではバージョン51です。' },
+      { label: '自社開発', body: '搭載しているアプリの大半は自社で開発しています。他のプロジェクトも使用しており、PKGのREADMEに記載しています。', linkLabel: 'PKGのREADMEを読む' },
+      { label: 'Finder', body: 'Finderは独自のファイルマネージャーで、Nautilusではありません。' },
+      { label: '設定', body: '設定アプリも独自のものです。' },
+      { label: 'ブラウザ', body: 'ブラウザのSeafari（現Sailor）も自社製です。' },
+      { label: '「Preview」の理由', body: '2.0がPreviewなのは、まだリリース候補（RC）ではないためです。' },
+    ] as Array<{ label: string; body: string; linkLabel?: string }>,
+  },
+  reviews: {
+    aria: 'YouTubeのレビュー',
+    title: 'YouTubeのレビュー',
+    lead: 'Pulsar OS 2.0を試したクリエイターの声。',
+    quote: 'macOSよりmacOSらしい。',
+    quoteBy: 'Mattscreative（YouTube）',
+    teamLabel: 'Pulsar OSチームからの返信',
+    play: 'レビューを再生',
+    responses: {
+      sqQENxf1Xgo: 'Pulsar OS 2.0を試してレビューしてくださり、ありがとうございます。動画に映っているエラーはすべて修正済みで、修正版は近日中にリリースします。',
+    } as Record<string, string>,
+  },
   video: {
     aria: 'Pulsar OS 2.0の動画',
     play: 'Pulsar OS 2.0の動画を再生',

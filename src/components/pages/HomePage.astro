@@ -9,10 +9,14 @@ import FlySection from '@/components/FlySection.astro';
 import CommunityCarousel from '@/components/CommunityCarousel.astro';
 import EditionsSection from '@/components/EditionsSection.astro';
 import RecoverySection from '@/components/RecoverySection.astro';
+import NewsSection from '@/components/NewsSection.astro';
+import NoSlopSection from '@/components/NoSlopSection.astro';
+import TechSection from '@/components/TechSection.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import CommunitySection from '@/components/CommunitySection.astro';
 import MacbookSection from '@/components/MacbookSection.astro';
 import ResourcesSection from '@/components/ResourcesSection.astro';
+import ReviewsSection from '@/components/ReviewsSection.astro';
 ---
 
 <Layout>
@@ -26,21 +30,23 @@ import ResourcesSection from '@/components/ResourcesSection.astro';
   <MacbookSection />
   <EditionsSection />
   <RecoverySection />
+  <NewsSection />
   <FAQSection />
   <CommunitySection />
   <ResourcesSection />
+  <ReviewsSection />
+  <TechSection />
+  <NoSlopSection />
 </Layout>
 
 <script>
   import { initHeroReveal, cleanupHeroReveal } from '@/animations/hero-reveal';
-  import { initHeroPullUp, cleanupHeroPullUp } from '@/animations/hero-pullup';
   import { initScrollReveal, cleanupScrollReveal } from '@/animations/scroll-reveal';
   function initPage() {
     const root = document.getElementById('main-root');
     if (!root) return;
 
     initHeroReveal(root);
-    initHeroPullUp(root);
     initScrollReveal(root);
 
     document.getElementById('btn-scroll-top')?.addEventListener('click', () => {
@@ -50,7 +56,6 @@ import ResourcesSection from '@/components/ResourcesSection.astro';
 
   function cleanupPage() {
     cleanupHeroReveal();
-    cleanupHeroPullUp();
     cleanupScrollReveal();
   }
 

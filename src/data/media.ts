@@ -94,3 +94,14 @@ export const ASSETS = {
   ogImage: '/og/pulsar-os-2.0-widgets.jpg',
   ogVideo: hosted('pulsaros-2.0-widgets.webm'),
 } as const;
+
+/** YouTube reviews of Pulsar OS. The team's reply for each one lives in i18n (`reviews.responses[id]`). */
+export const REVIEWS = [
+  {
+    id: 'sqQENxf1Xgo',
+    poster: '/videos/review-sqQENxf1Xgo.webp',
+    title: 'Random Distro Episode 1| PulsarOS 2.0 NOT AI SLOP',
+    channel: 'Mattscreative',
+    channelUrl: 'https://www.youtube.com/@Mattscreative',
+  },
+] as const;

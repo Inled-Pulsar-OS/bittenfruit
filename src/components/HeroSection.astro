@@ -2,9 +2,11 @@
 import { SITE_CONFIG } from '@/config/site';
 import { getLocale } from '@/i18n/config';
 import { getContent } from '@/i18n';
+import { getNews } from '@/lib/news';
 
 const locale = getLocale(Astro.url.pathname);
 const t = getContent(locale);
+const latest = (await getNews(locale))[0];
 
 // Contributors shown in the hero trust band. adilsongrima1-beep removed per request.
 const AVATARS = [
@@ -21,24 +23,10 @@ const AVATARS = [
 <section id="hero-trigger" aria-label={t.hero.aria} class="relative min-h-screen flex flex-col items-center justify-start pt-16 sm:pt-24 px-4 sm:px-6 text-center bg-surface-default border-b border-neutral-100 overflow-hidden">
 
   <!-- Hero Text Group -->
-  <header id="hero-text" class="max-w-4xl mx-auto flex flex-col items-center z-10">
+  <header id="hero-text" class="w-full max-w-4xl mx-auto flex flex-col items-center z-10">
 
 
-    <h1 style="font-family: 'Open Runde', var(--font-display);" class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-6 text-balance" set:html={t.hero.titleHtml} />
-
-    <!-- Rotating pull-up subhead (GSAP: one phrase pulls up at a time) -->
-    <div class="gsap-reveal-hero pull-up-viewport relative h-[52px] sm:h-[68px] overflow-hidden w-full mb-8">
-      <div class="pull-up-track absolute inset-0 flex items-center justify-center w-full">
-        {t.hero.phrases.map((phrase) => (
-          <div class="pull-up-item absolute top-1/2 -translate-y-1/2 inset-x-0 text-[16px] sm:text-[20px] text-on-surface-muted leading-tight text-center">
-            {phrase}
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <p class="gsap-reveal-hero max-w-2xl text-[16px] sm:text-[19px] font-semibold text-on-surface-default leading-snug text-balance mb-2" set:html={t.hero.announce} />
-    <p class="gsap-reveal-hero text-[13px] sm:text-[14px] text-on-surface-muted mb-8">{t.hero.announceNote}</p>
+    <h1 style="font-family: 'Open Runde', var(--font-display);" class="gsap-reveal-hero text-5xl sm:text-7xl lg:text-8xl font-bold font-display tracking-tight text-on-surface-default leading-[1.03] mb-10 text-balance" set:html={t.hero.titleHtml} />
 
     <div class="gsap-reveal-hero flex flex-wrap items-stretch justify-center gap-3 sm:gap-4 w-full mb-10">
       <a
@@ -88,34 +76,34 @@ const AVATARS = [
       <span class="text-[15px] text-on-surface-muted">
         {t.hero.trust} <span class="text-on-surface-default font-medium">{t.hero.trustSource}</span>
       </span>
-      <span class="text-[15px] text-on-surface-muted inline-flex items-center gap-2">
-        {t.hero.featuredOn}
-        <a href="https://distrowatch.com/table.php?distribution=pulsar" target="_blank" rel="noopener nofollow" aria-label="DistroWatch" class="opacity-80 hover:opacity-100 transition-opacity">
-          <img src="/assets/press/distrowatch.webp" alt="DistroWatch" class="h-5 w-auto" width="187" height="24" loading="lazy" decoding="async" />
-        </a>
-      </span>
     </div>
+
+    <!-- As seen on -->
+    <div class="gsap-reveal-hero mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <span class="text-[13px] uppercase tracking-wide text-on-surface-muted">{t.hero.seenOn}</span>
+      <a href="https://itsfoss.com/news/rising-distros-watch-2027/#3-pulsaros-bitten-fruit" target="_blank" rel="noopener" aria-label="It's FOSS" class="opacity-90 hover:opacity-100 transition-opacity">
+        <img src="/assets/press/itsfoss.webp" alt="It's FOSS" class="h-7 w-auto" width="413" height="96" loading="lazy" decoding="async" />
+      </a>
+      <a href="https://distrowatch.com/table.php?distribution=pulsar" target="_blank" rel="noopener nofollow" aria-label="DistroWatch" class="opacity-90 hover:opacity-100 transition-opacity rounded bg-white px-2 py-1">
+        <img src="/assets/press/distrowatch.webp" alt="DistroWatch" class="h-5 w-auto" width="187" height="24" loading="lazy" decoding="async" />
+      </a>
+      <a href="#reviews" aria-label="YouTube" class="inline-flex items-center gap-1.5 text-on-surface-default opacity-90 hover:opacity-100 transition-opacity">
+        <svg class="h-7 w-auto" viewBox="0 3.5 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg>
+        <span class="text-[19px] font-semibold tracking-tight">YouTube</span>
+      </a>
+    </div>
+
+    {latest && (
+      <a
+        href="#news"
+        class="gsap-reveal-hero mt-8 mb-10 inline-flex max-w-full items-center gap-3 rounded-full bg-surface-muted hover:bg-neutral-100 transition-colors pl-4 pr-5 py-2.5 text-[14px] sm:text-[15px]"
+      >
+        <span class="shrink-0 font-semibold text-primary">{t.news.latest}</span>
+        <span class="truncate text-on-surface-default">{latest.data.title}</span>
+        <span aria-hidden="true" class="shrink-0 text-on-surface-muted">&rarr;</span>
+      </a>
+    )}
 
   </header>
 
 </section>
-
-<style>
-  /* Accessibility: with reduced motion, show every phrase instead of clipping to one */
-  @media (prefers-reduced-motion: reduce) {
-    .pull-up-viewport {
-      overflow: visible;
-      height: auto;
-      min-height: auto;
-    }
-    .pull-up-track {
-      position: static;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-    .pull-up-item {
-      position: static;
-      translate: none;
-    }
-  }
-</style>

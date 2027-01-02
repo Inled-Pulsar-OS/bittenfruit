@@ -11,23 +11,33 @@ const t = getContent(locale);
 ---
 
 <!-- Apple-Style Translucent Local Sub-Header -->
-<header class="sticky top-0 z-40 bg-surface-default/80 backdrop-blur-md border-b border-neutral-100 text-[13px] py-2.5 px-4 sm:px-8 transition-colors select-none font-text">
+<header class="sticky top-0 z-40 bg-surface-default/80 backdrop-blur-md border-b border-neutral-100 text-[13px] py-2.5 px-3 sm:px-8 transition-colors select-none font-text">
   <div class="max-w-7xl mx-auto flex items-center justify-between h-9">
 
     <!-- Left: Apple-Style Product Lockup -->
     <a href={locale === 'en' ? '/' : `/${locale}/`} aria-label={t.nav.home} class="flex items-center gap-2 group">
-      <img src={ASSETS.logoLight} alt="PulsarOS" class="h-7 w-auto dark:hidden" />
-      <img src={ASSETS.logoDark} alt="PulsarOS" class="h-7 w-auto hidden dark:block" />
+      <img src={ASSETS.logoLight} alt="PulsarOS" class="h-6 max-[360px]:h-5 sm:h-7 w-auto dark:hidden" />
+      <img src={ASSETS.logoDark} alt="PulsarOS" class="h-6 max-[360px]:h-5 sm:h-7 w-auto hidden dark:block" />
     </a>
 
     <!-- Right: comunidad, idioma y descarga -->
-    <nav aria-label={t.nav.primary} class="flex items-center gap-3 sm:gap-4">
-      <a href="https://link.inled.es/discord" target="_blank" rel="noopener noreferrer" data-ev="discord_join" aria-label="Discord" class="text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
+    <nav aria-label={t.nav.primary} class="flex items-center gap-2.5 sm:gap-4">
+      <a href="https://link.inled.es/discord" target="_blank" rel="noopener noreferrer" data-ev="discord_join" aria-label="Discord" class="hidden sm:block text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
         <i class="fa-brands fa-discord" aria-hidden="true"></i>
       </a>
-      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener noreferrer" data-ev="telegram_join" aria-label="Telegram" class="text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
+      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener noreferrer" data-ev="telegram_join" aria-label="Telegram" class="hidden sm:block text-on-surface-muted hover:text-on-surface-default transition-colors text-[18px] leading-none">
         <i class="fa-brands fa-telegram" aria-hidden="true"></i>
       </a>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label={t.nav.theme}
+        class="text-on-surface-muted hover:text-on-surface-default transition-colors text-[17px] leading-none cursor-pointer"
+      >
+        <span class="dark:hidden"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+        <span class="hidden dark:inline"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
+      </button>
 
       <LanguageSelector locale={locale} label={t.nav.language} pathname={Astro.url.pathname} />
 
@@ -37,10 +47,28 @@ const t = getContent(locale);
         target="_blank"
         rel="noopener"
         data-ev="download"
-        class="bg-primary hover:bg-primary-hover text-on-surface-inverse font-medium px-3.5 py-1 rounded-full transition-colors text-[12px] shadow-none flex items-center gap-1 shrink-0"
+        class="bg-primary hover:bg-primary-hover text-on-surface-inverse font-medium px-3.5 max-[360px]:px-2.5 py-1 rounded-full transition-colors text-[12px] max-[360px]:text-[11px] whitespace-nowrap shadow-none flex items-center gap-1 shrink-0"
       >
         <span>{t.nav.download}</span>
       </a>
     </nav>
   </div>
 </header>
+
+<script>
+  function initTheme() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    const root = document.documentElement;
+    btn.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    btn.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      btn.setAttribute('aria-pressed', String(dark));
+      try { localStorage.setItem('pulsar-theme', dark ? 'dark' : 'light'); } catch {}
+    });
+  }
+  document.addEventListener('astro:page-load', initTheme);
+  if (document.readyState !== 'loading') initTheme();
+  else document.addEventListener('DOMContentLoaded', initTheme);
+</script>

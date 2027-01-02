@@ -44,7 +44,7 @@ try {
 }
 ---
 
-<section id="verify-section" aria-label="Verify your downloaded ISO" class="py-24 sm:py-32 bg-surface-muted px-4 sm:px-6 border-t border-neutral-100">
+<section id="verify-section" aria-label="Verify your downloaded ISO" class="py-24 sm:py-32 bg-section-alt px-4 sm:px-6 border-t border-neutral-100">
   <div class="max-w-4xl mx-auto">
     <header class="text-center max-w-2xl mx-auto mb-12">
       <h2 class="text-4xl sm:text-6xl font-bold font-display tracking-tight">Check your download</h2>
@@ -139,13 +139,13 @@ try {
         result.classList.remove('hidden');
         if (match) {
           result.innerHTML = `
-            <div class="rounded-[var(--radius-md)] bg-surface-default p-6">
+            <div class="rounded-[var(--radius-md)] bg-card p-6">
               <p class="font-display text-lg font-semibold text-primary mb-1">Signature verified</p>
               <p class="text-sm text-on-surface-muted">This ISO is the official <strong>${match.base} · ${match.boot}</strong> image of <strong>${match.version}</strong>. You are good to flash it.</p>
             </div>`;
         } else {
           result.innerHTML = `
-            <div class="rounded-[var(--radius-md)] bg-surface-default p-6">
+            <div class="rounded-[var(--radius-md)] bg-card p-6">
               <p class="font-display text-lg font-semibold text-on-surface-default mb-1">Signature not recognized</p>
               <p class="text-sm text-on-surface-muted mb-4">This file does not match any of the official signatures we know. It may be an older release, or the download may be incomplete. Downloading it again is the safest move.</p>
               <p class="text-xs text-on-surface-muted font-mono break-all">SHA-256: ${digest}</p>

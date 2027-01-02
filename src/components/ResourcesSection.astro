@@ -24,7 +24,7 @@ const iconBodies = [
 ---
 
 <!-- Final resources / links section -->
-<section id="resources-section" class="py-24 sm:py-32 bg-surface-muted text-on-surface-default px-4 sm:px-6 border-t border-neutral-100">
+<section id="resources-section" class="py-24 sm:py-32 bg-section-alt text-on-surface-default px-4 sm:px-6 border-t border-neutral-100">
   <div class="max-w-6xl mx-auto">
     <h2 class="text-4xl sm:text-6xl font-bold font-display tracking-tight text-on-surface-default leading-tight text-center mb-4">
       {t.resources.title}
@@ -42,7 +42,7 @@ const iconBodies = [
             target={hrefs[index].startsWith('http') ? '_blank' : undefined}
             rel={hrefs[index].startsWith('http') ? 'noopener noreferrer' : undefined}
             class:list={[
-              "group flex flex-col justify-between rounded-[var(--radius-xl)] bg-surface-default p-7 sm:p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1",
+              "group flex flex-col justify-between rounded-[var(--radius-xl)] bg-card p-7 sm:p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1",
               isBottomRow
                 ? "sm:col-span-1 lg:col-span-3"
                 : "sm:col-span-1 lg:col-span-2",

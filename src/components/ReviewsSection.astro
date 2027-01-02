@@ -1,0 +1,52 @@
+---
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+import { REVIEWS } from '@/data/media';
+import YouTubeEmbed from '@/components/YouTubeEmbed.astro';
+
+const t = getContent(getLocale(Astro.url.pathname));
+const r = t.reviews;
+const first = REVIEWS[0];
+---
+
+<section id="reviews" aria-label={r.aria} class="bg-surface-default text-on-surface-default border-t border-neutral-100 py-24 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <header class="text-center max-w-3xl mx-auto mb-14">
+      <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight mb-4 leading-tight">{r.title}</h2>
+      <p class="text-lg text-on-surface-muted">{r.lead}</p>
+    </header>
+
+    <figure class="text-center max-w-3xl mx-auto mb-16">
+      <blockquote class="text-3xl sm:text-5xl font-bold font-display tracking-tight leading-tight text-balance">
+        <span aria-hidden="true" class="text-primary">“</span>{r.quote}<span aria-hidden="true" class="text-primary">”</span>
+      </blockquote>
+      <figcaption class="mt-5 text-[15px] text-on-surface-muted">
+        <a href={first.channelUrl} target="_blank" rel="noopener noreferrer" class="hover:text-on-surface-default underline-offset-4 hover:underline">{r.quoteBy}</a>
+      </figcaption>
+    </figure>
+
+    <div class="flex flex-col gap-8">
+      {REVIEWS.map((v) => (
+        <article class="gsap-bento-card grid grid-cols-1 lg:grid-cols-5 bg-card rounded-[var(--radius-xl)] overflow-hidden">
+          <YouTubeEmbed
+            id={v.id}
+            poster={v.poster}
+            title={v.title}
+            playLabel={`${r.play}: ${v.title}`}
+            class="lg:col-span-3 lg:h-full lg:aspect-auto"
+          />
+          <div class="lg:col-span-2 p-6 sm:p-10 flex flex-col justify-center">
+            <h3 class="text-xl sm:text-2xl font-bold font-display leading-snug mb-1">{v.title}</h3>
+            <p class="text-[15px] text-on-surface-muted mb-5">
+              <a href={v.channelUrl} target="_blank" rel="noopener noreferrer" class="hover:text-on-surface-default hover:underline underline-offset-4">{v.channel}</a>
+            </p>
+            <div class="border-l-2 border-primary pl-5">
+              <p class="text-[13px] font-semibold uppercase tracking-wide text-primary mb-2">{r.teamLabel}</p>
+              <p class="text-on-surface-muted leading-relaxed text-base sm:text-lg">{r.responses[v.id]}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

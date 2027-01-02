@@ -1,0 +1,42 @@
+---
+// Click-to-load YouTube player: no request to YouTube until the visitor presses play.
+interface Props {
+  id: string;
+  poster: string;
+  title: string;
+  playLabel: string;
+  class?: string;
+}
+const { id, poster, title, playLabel, class: className = '' } = Astro.props;
+const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+---
+
+<div class:list={['aspect-video overflow-hidden bg-black', className]} data-yt-embed data-src={src} data-title={title}>
+  <button type="button" class="relative w-full h-full flex items-center justify-center text-white cursor-pointer" aria-label={playLabel}>
+    <img src={poster} alt="" class="absolute inset-0 w-full h-full object-cover" width="1280" height="720" loading="lazy" />
+    <span class="relative flex items-center justify-center size-20 sm:size-24 rounded-full bg-[#0071e3] text-white shadow-[0_8px_32px_rgba(0,0,0,.45)] ring-4 ring-white transition-transform duration-300 hover:scale-105">
+      <svg class="size-9 sm:size-11 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+    </span>
+  </button>
+</div>
+
+<script>
+  function initYouTubeEmbeds() {
+    document.querySelectorAll<HTMLElement>('[data-yt-embed]').forEach((box) => {
+      if (box.dataset.bound) return;
+      box.dataset.bound = '1';
+      box.querySelector('button')?.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = box.dataset.src ?? '';
+        iframe.title = box.dataset.title ?? '';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.className = 'w-full h-full border-0';
+        box.replaceChildren(iframe);
+      }, { once: true });
+    });
+  }
+  document.addEventListener('astro:page-load', initYouTubeEmbeds);
+  if (document.readyState !== 'loading') initYouTubeEmbeds();
+  else document.addEventListener('DOMContentLoaded', initYouTubeEmbeds);
+</script>

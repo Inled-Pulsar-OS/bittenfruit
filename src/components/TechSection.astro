@@ -1,0 +1,31 @@
+---
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+
+const t = getContent(getLocale(Astro.url.pathname));
+const tech = t.tech;
+const PKG_README = 'https://github.com/Inled-Pulsar-OS/PKG#readme';
+---
+
+<section id="tech" aria-label={tech.aria} class="bg-section-alt text-on-surface-default border-t border-neutral-100 py-24 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <header class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight mb-4 leading-tight">{tech.title}</h2>
+      <p class="text-lg text-on-surface-muted">{tech.lead}</p>
+    </header>
+
+    <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {tech.items.map((item) => (
+        <div class="gsap-bento-card bg-card rounded-[var(--radius-xl)] p-6 sm:p-8">
+          <dt class="text-[13px] font-semibold uppercase tracking-wide text-primary mb-3">{item.label}</dt>
+          <dd class="text-on-surface-default text-lg leading-snug">
+            {item.body}
+            {item.linkLabel && (
+              <a href={PKG_README} target="_blank" rel="noopener noreferrer" class="mt-4 block text-[15px] text-secondary hover:underline underline-offset-4">{item.linkLabel} <span aria-hidden="true">↗</span></a>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

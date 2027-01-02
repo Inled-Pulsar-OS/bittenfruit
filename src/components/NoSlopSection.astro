@@ -1,0 +1,29 @@
+---
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+
+const t = getContent(getLocale(Astro.url.pathname));
+const n = t.noslop;
+---
+
+<section id="no-slop" aria-label={n.aria} class="bg-surface-default text-on-surface-default border-t border-neutral-100 py-24 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-2 flex justify-center">
+      <img
+        src="/assets/no-slop-yes-ai.webp"
+        alt={n.alt}
+        width="600"
+        height="605"
+        loading="lazy"
+        decoding="async"
+        class="w-56 sm:w-72 md:w-full max-w-[320px] h-auto rounded-full bg-white"
+      />
+    </div>
+    <div class="md:col-span-3 text-center md:text-left">
+      <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight mb-6 leading-tight text-balance">{n.title}</h2>
+      <div class="flex flex-col gap-4 text-lg text-on-surface-muted leading-relaxed">
+        {n.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

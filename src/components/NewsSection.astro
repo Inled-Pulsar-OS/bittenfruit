@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@/i18n';
+import { getNews } from '@/lib/news';
+
+const locale = getLocale(Astro.url.pathname);
+const t = getContent(locale);
+const notices = (await getNews(locale)).slice(0, 20);
+const rendered = await Promise.all(notices.map(async (n) => ({ n, Content: (await render(n)).Content })));
+const VISIBLE = 2;
+const fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+{rendered.length > 0 && (
+  <section id="news" aria-label={t.news.aria} class="bg-surface-default text-on-surface-default border-t border-neutral-100 py-24 sm:py-32 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <header class="text-center mb-14">
+        <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight mb-4 leading-tight">{t.news.title}</h2>
+        <p class="text-lg text-on-surface-muted">{t.news.lead}</p>
+      </header>
+
+      <div class="flex flex-col gap-4 sm:gap-6">
+        {rendered.map(({ n, Content }, i) => (
+          <article id={`news-${n.slug}`} hidden={i >= VISIBLE} data-extra={i >= VISIBLE ? '' : undefined} class="bg-surface-muted rounded-[var(--radius-xl)] p-6 sm:p-8 scroll-mt-24">
+            <time datetime={n.data.date.toISOString().slice(0, 10)} class="text-[13px] font-semibold uppercase tracking-wide text-primary">{fmt.format(n.data.date)}</time>
+            <h3 class="text-2xl sm:text-3xl font-bold font-display leading-snug mt-2 mb-3">{n.data.title}</h3>
+            <div class="news-body text-on-surface-muted text-base sm:text-lg leading-relaxed"><Content /></div>
+          </article>
+        ))}
+      </div>
+
+      {rendered.length > VISIBLE && (
+        <div class="mt-8 text-center">
+          <button
+            type="button"
+            id="news-toggle"
+            aria-expanded="false"
+            aria-controls="news"
+            data-more={t.news.more}
+            data-less={t.news.less}
+            class="inline-flex items-center justify-center rounded-full border border-secondary text-secondary px-6 py-2.5 min-h-11 text-[17px] cursor-pointer hover:bg-primary/5 transition-colors"
+          >{t.news.more}</button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script>
+  function initNews() {
+    const btn = document.getElementById('news-toggle') as HTMLButtonElement | null;
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll<HTMLElement>('#news [data-extra]').forEach((el) => { el.hidden = !open; });
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.less ?? '' : btn.dataset.more ?? '';
+    });
+  }
+  document.addEventListener('astro:page-load', initNews);
+  if (document.readyState !== 'loading') initNews();
+  else document.addEventListener('DOMContentLoaded', initNews);
+</script>
+
+<style is:global>
+  .news-body > * + * { margin-top: 0.9em; }
+  .news-body a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 3px; }
+  .news-body ul { list-style: disc; padding-left: 1.25em; }
+  .news-body ol { list-style: decimal; padding-left: 1.25em; }
+  .news-body strong { color: var(--color-on-surface-default); font-weight: 600; }
+  .news-body code { font-size: 0.9em; background: var(--color-surface-muted); border-radius: 6px; padding: 0.1em 0.4em; }
+</style>

@@ -16,6 +16,7 @@ export const it: Content = {
     home: 'Home di PulsarOS Bitten Fruit',
     download: 'Scarica la ISO',
     language: 'Cambia lingua',
+    theme: 'Attiva o disattiva la modalità scura',
     primary: 'Navigazione principale',
     overview: 'Panoramica',
     features: 'Funzioni',
@@ -30,24 +31,14 @@ export const it: Content = {
 
   hero: {
     titleHtml:
-      'La vera<br />esperienza <span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-[#1d1d1f] text-transparent bg-clip-text">OS</span><br />su Linux',
+      'La vera<br />esperienza <span>Mac</span><span class="bg-gradient-to-r from-[#0071e3] via-[#0066cc] to-on-surface-default text-transparent bg-clip-text">OS</span><br />su Linux',
     aria: 'Panoramica principale',
-    phrases: [
-      'Senza reinventare la ruota',
-      'Basato sulle esigenze reali degli utenti',
-      'Non è un altro GNOME/KDE con un tema sopra',
-      'Niente AI slop né hate - L’IA come aiuto',
-      'Con un ecosistema vero, dal telefono a Windows',
-      'Con il supporto diretto degli sviluppatori',
-    ],
     download: 'Scarica',
-    announce: 'Lo avevamo promesso prima del 2027 e oggi, 29 dicembre, <strong>presentiamo Pulsar OS 2.0</strong>.',
-    announceNote: '(Preview, perché mi sono dimenticato di cambiargli il nome.)',
     discord: 'Unisciti a Discord',
     madeBy: 'Fatto dalla comunità',
     trust: 'Oltre 1.000 persone si fidano di PulsarOS',
     trustSource: '(dati di SourceForge)',
-    featuredOn: 'In evidenza su',
+    seenOn: 'Visto su',
     avatarSuffix: 'avatar',
   },
 
@@ -283,6 +274,50 @@ export const it: Content = {
     ],
   },
 
+  news: {
+    aria: 'Avvisi e novità',
+    title: 'Avvisi e novità',
+    lead: 'Novità dal team di Pulsar OS.',
+    latest: 'Ultimo avviso',
+    more: 'Mostra più avvisi',
+    less: 'Mostra meno avvisi',
+  },
+  noslop: {
+    aria: 'Il nostro modo di usare l’IA',
+    title: 'Niente pasticci, sì all’IA',
+    alt: 'Sigillo: Certified. No slop, yes AI. Don’t hate. Trust the distro.',
+    paragraphs: [
+      'Siamo i primi interessati alla sicurezza e alla qualità di Pulsar OS. Ogni persona che collabora usa l’IA come ritiene utile, e revisioniamo a fondo il sistema prima di pubblicare.',
+      'La revisione è umana, quindi possono sempre esserci piccoli difetti, ma dà più fiducia.',
+      'Non reinventiamo ciò che è critico. Dove esiste già una soluzione matura, la usiamo. Così Pulsar OS offre fiducia ed è allo stesso tempo all’avanguardia grazie all’IA.',
+      'Per noi l’IA è uno strumento: non la odiamo e non ne siamo pazzi.',
+    ],
+  },
+  tech: {
+    aria: 'Informazioni tecniche',
+    title: 'Informazioni tecniche',
+    lead: 'Cosa conviene sapere prima di fare una recensione di Pulsar OS.',
+    items: [
+      { label: 'Base', body: 'Basato su GNOME: versione 48 su Debian e versione 51 su Arch.' },
+      { label: 'Fatto da noi', body: 'La maggior parte delle applicazioni incluse è fatta da noi. Usiamo anche altri progetti, che citiamo nel README di PKG.', linkLabel: 'Leggi il README di PKG' },
+      { label: 'Finder', body: 'Il Finder è il nostro file manager. Non è Nautilus.' },
+      { label: 'Impostazioni', body: 'Anche l’app Impostazioni è nostra.' },
+      { label: 'Browser', body: 'Anche il browser Seafari (ora Sailor) è nostro.' },
+      { label: 'Perché «Preview»', body: 'La 2.0 si chiama Preview perché non è ancora una release candidate (RC).' },
+    ] as Array<{ label: string; body: string; linkLabel?: string }>,
+  },
+  reviews: {
+    aria: 'Recensioni su YouTube',
+    title: 'Recensioni su YouTube',
+    lead: 'Cosa dicono i creator dopo aver provato Pulsar OS 2.0.',
+    quote: 'Sembra più macOS di macOS.',
+    quoteBy: 'Mattscreative, su YouTube',
+    teamLabel: 'Risposta del team di Pulsar OS',
+    play: 'Riproduci la recensione',
+    responses: {
+      sqQENxf1Xgo: 'Grazie per aver provato Pulsar OS 2.0 e per la recensione. Abbiamo risolto tutti gli errori che compaiono nel video e rilasceremo presto le correzioni.',
+    } as Record<string, string>,
+  },
   video: {
     aria: 'Video di Pulsar OS 2.0',
     play: 'Riproduci il video di Pulsar OS 2.0',
